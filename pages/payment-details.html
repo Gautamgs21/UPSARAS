@@ -87,6 +87,14 @@ td.ra{white-space:nowrap;width:72px}
 .note{margin-top:14px}
 .hint{padding:10px 14px;border:1px solid var(--brass);border-radius:var(--radius);background:var(--brass-soft);font-size:12.5px;margin-top:12px}
 .sub{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.stype{border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:14px;background:var(--paper)}
+.sthead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sthead .field{margin:0;flex:1 1 240px}
+.roman{font:700 18px var(--font-serif);color:var(--brass);min-width:36px;padding-bottom:6px}
+.stype .tbl-wrap{background:var(--paper-raised)}
+input.need,select.need{border-color:var(--red);animation:needflash 1.1s ease-in-out infinite}
+@keyframes needflash{0%,100%{box-shadow:0 0 0 0 transparent;background-color:var(--paper)}50%{box-shadow:0 0 0 3px var(--red);background-color:var(--red-soft)}}
+@media(prefers-reduced-motion:reduce){input.need,select.need{animation:none;box-shadow:0 0 0 2px var(--red)}}
 [hidden]{display:none!important}
 .tabbar{display:flex;align-items:flex-end;gap:4px;margin:0 0 18px;padding:0 0 0 1px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .tab{display:flex;align-items:center;gap:8px;padding:9px 12px 9px 14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:5px 5px 0 0;font:600 12px var(--font-sans);letter-spacing:.02em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;white-space:nowrap;user-select:none;flex-shrink:0;transition:var(--transition);margin-bottom:-1.5px}
@@ -122,6 +130,8 @@ td.ra{white-space:nowrap;width:72px}
 <header class="masthead">
   <div><div class="eyebrow">SUC Assessment</div><h1>Part IV: Payment Details and Revenue Share Due</h1></div>
   <div class="mh-r">
+    <button class="ghost" data-act="import">Import .suc</button>
+    <button class="ghost" data-act="export">Export .suc</button>
     <button class="ghost" id="printTop">Print / save PDF</button>
     <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme"><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
   </div>
@@ -135,8 +145,8 @@ td.ra{white-space:nowrap;width:72px}
     <div class="panel">
       <h2>Basic Details</h2>
       <div class="pb">
-        <div class="field"><label for="lic">Licensee name</label><input type="text" id="lic" placeholder="Enter licensee name"></div>
-        <div class="field"><label for="fy">Financial year</label><input type="text" id="fy" placeholder="e.g. 2025-26"></div>
+        <div class="field"><label for="lic">Licensee name</label><input type="text" id="lic" data-req placeholder="Enter licensee name"></div>
+        <div class="field"><label for="fy">Financial year</label><input type="text" id="fy" data-req placeholder="e.g. 2025-26"></div>
         <div class="field"><label>Technology</label>
           <div class="techs" id="techBox"></div>
           <div id="otherWrap" hidden style="margin-top:8px"><label for="otherName">Name of the other technology</label><input type="text" id="otherName" placeholder="Type the technology name"></div>
@@ -145,7 +155,7 @@ td.ra{white-space:nowrap;width:72px}
     </div>
     <div class="panel">
       <h2>Actions</h2>
-      <div class="pb"><div class="btns"><button class="primary" id="printBtn">Print / save PDF</button><button class="ghost warn" id="resetBtn">Reset this tab</button></div></div>
+      <div class="pb"><div class="btns"><button class="primary" id="printBtn">Print / save PDF</button><button class="ghost" data-act="export">Export .suc</button><button class="ghost" data-act="import">Import .suc</button><button class="ghost warn" id="resetBtn">Reset this tab</button></div></div>
     </div>
   </div>
 </aside>
@@ -162,13 +172,14 @@ td.ra{white-space:nowrap;width:72px}
 <section class="panel">
   <label class="chk" style="border:none;background:none;padding:0"><input type="checkbox" id="sOn"> Add Surplus Adjustment Details</label>
   <div id="sBox" hidden><div class="sub"><h2>Table 2: Details of surplus adjustment</h2>
-    <div class="row2">
-      <div class="field"><label for="sType">Type of transfer adjustment</label><select id="sType"></select></div>
-      <div class="field" id="sOtherWrap" hidden><label for="sOther">Specify the type</label><input type="text" id="sOther" placeholder="Type the adjustment type"></div>
-    </div>
-    <div class="tbl-wrap"><table><thead><tr><th>Sl No</th><th>Date of payment</th><th>From technology</th><th class="r">Payment (₹)</th><th>To technology</th><th class="r">Payment (₹)</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div>
-    
+    <div id="sTypes"></div>
+    <button type="button" class="add-row-btn" id="sAddType">+ Add another type of adjustment</button>
   </div></div>
+</section>
+
+<section class="panel" id="t3Panel" hidden>
+  <h2>Table 3: Final payment details for the FY (after surplus adjustment) <small>Amounts in ₹</small></h2>
+  <div class="tbl-wrap"><table><thead id="t3Head"></thead><tbody id="t3Body"></tbody><tfoot id="t3Foot"></tfoot></table></div>
   <div class="calc" id="afterBox"></div>
 </section>
 
@@ -181,6 +192,7 @@ td.ra{white-space:nowrap;width:72px}
 </div></div>
 </div>
 <div id="printSheet"></div>
+<input type="file" id="sucFile" accept=".suc,text/plain" hidden>
 </div>
 
 <script>
@@ -194,8 +206,31 @@ $('themeToggle').addEventListener('click',function(e){var b=e.target.closest('bu
 
 var TECH=[{id:'access',n:'GSM ACCESS',r:'0.00'},{id:'mwa',n:'GSM MWA',r:'0.00'},{id:'mwb',n:'GSM MWB',r:'0.00'},{id:'eband',n:'E-BAND',r:'0.00'},{id:'other',n:'OTHER',r:'0.00'}];
 var TYPES=['Adjustment within technologies of same FY','Adjustment within technologies of different FY','Adjustment between different technologies of same FY','Adjustment between different technologies of different FY','Adjustment within same circle of same FY (Intra-Year)','Adjustment within same circle of different FY (Inter-Year)','Adjustment between different circles of same FY (Inter-Circle)','Adjustment between different circles of different FY','Adjustment between Spectrum Sharing partners','Adjustment between Spectrum Trading accounts','Adjustment within identical stream categories','Adjustment between different SUC streams','Other'];
+var TSPEC=(function(){
+  var T=function(k,l){return{k:k,l:l,t:'tech'}},F=function(k,l){return{k:k,l:l,t:'fy'}},X=function(k,l){return{k:k,l:l,t:'text'}};
+  var ft=T('ftech','From technology'),tt=T('ttech','To technology'),one=T('tech','Technology'),fy=F('fy','FY'),ffy=F('ffy','From FY'),tfy=F('tfy','To FY');
+  return [
+    {s:[one,fy],f:[],t:[]},
+    {s:[one],f:[ffy],t:[tfy]},
+    {s:[fy],f:[ft],t:[tt]},
+    {s:[],f:[ft,ffy],t:[tt,tfy]},
+    {s:[X('circle','Circle'),fy],f:[ft],t:[tt]},
+    {s:[X('circle','Circle')],f:[ft,ffy],t:[tt,tfy]},
+    {s:[fy],f:[ft,X('fcircle','From circle')],t:[tt,X('tcircle','To circle')]},
+    {s:[],f:[ft,X('fcircle','From circle'),ffy],t:[tt,X('tcircle','To circle'),tfy]},
+    {s:[fy],f:[ft,X('fpartner','From sharing partner')],t:[tt,X('tpartner','To sharing partner')]},
+    {s:[fy],f:[ft,X('facct','From trading account')],t:[tt,X('tacct','To trading account')]},
+    {s:[X('stream','Stream category'),fy],f:[ft],t:[tt]},
+    {s:[fy],f:[ft,X('fstream','From SUC stream')],t:[tt,X('tstream','To SUC stream')]},
+    {s:[],f:[ft,X('from','From (details)')],t:[tt,X('to','To (details)')]}
+  ];
+})();
+var TDEF={s:[],f:[{k:'ftech',l:'From technology',t:'tech'}],t:[{k:'ttech',l:'To technology',t:'tech'}]};
+function cols(ty){var sp=TSPEC[(+ty.type)-1]||TDEF;return sp.s.concat(sp.f,[{k:'fa',l:'From payment (₹)',t:'amt'}],sp.t,[{k:'ta',l:'To payment (₹)',t:'amt'}])}
+function cv(r,f){if(f.k==='tech'||f.k==='ftech')return r.from;if(f.k==='ttech')return r.to;if(f.t==='amt')return r[f.k];return (r.x&&r.x[f.k])||''}
+function flash(){document.querySelectorAll('[data-req]').forEach(function(e){e.classList.toggle('need',String(e.value).trim()==='')})}
 var QS=['Q1 (Apr–Jun)','Q2 (Jul–Sep)','Q3 (Oct–Dec)','Q4 (Jan–Mar)'];
-function fresh(){return{lic:'',fy:'',techs:['access','mwa','mwb'],other:'',t1:[{d:'',a:{}}],sOn:false,sType:'',sOther:'',s:[{d:'',from:'',fa:'',to:'',ta:''}],t2:{},notes:''}}
+function fresh(){return{lic:'',fy:'',techs:['access','mwa','mwb'],other:'',t1:[{d:'',a:{}}],sOn:false,s:[newType()],t2:{},notes:''}}
 var S=fresh();
 var inr=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
 function fmt(n){if(!n||Math.abs(n)<.5)return '—';return (n<0?'−':'')+inr.format(Math.round(Math.abs(n)))}
@@ -218,18 +253,18 @@ $('techBox').addEventListener('change',function(e){
   var t=[];document.querySelectorAll('#techBox input').forEach(function(c){if(c.checked)t.push(c.value)});
   if(!t.length){e.target.checked=true;return}
   S.techs=t;$('otherWrap').hidden=t.indexOf('other')<0;
-  S.s.forEach(function(r){if(t.indexOf(r.from)<0)r.from='';if(t.indexOf(r.to)<0)r.to=''});
+  S.s.forEach(function(ty){ty.rows.forEach(function(r){if(t.indexOf(r.from)<0)r.from='';if(t.indexOf(r.to)<0)r.to=''});});
   renderAll();
 });
 $('otherName').addEventListener('input',function(){S.other=this.value;renderAll()});
-$('lic').addEventListener('input',function(){S.lic=this.value});
+$('lic').addEventListener('input',function(){S.lic=this.value;flash()});
 $('fy').addEventListener('input',function(){S.fy=this.value;renderT2();calc()});
 $('notes').addEventListener('input',function(){S.notes=this.value});
 
 /* Table 1 */
 function renderT1(){
   $('t1Head').innerHTML='<tr><th>Sl No</th><th>Payment date</th>'+S.techs.map(function(t){return '<th class="r">'+esc(tn(t))+'</th>'}).join('')+'<th class="r">Total</th><th></th></tr>';
-  $('t1Body').innerHTML=S.t1.map(function(r,i){return '<tr data-i="'+i+'"><td class="sl">'+(i+1)+'</td><td><input type="date" value="'+r.d+'"></td>'+S.techs.map(function(t){return '<td><input type="number" step="1" data-t="'+t+'" value="'+(r.a[t]||'')+'" placeholder="0"></td>'}).join('')+'<td class="num rt">—</td><td class="ra"><button class="rm-btn ad-btn" data-add="'+i+'" title="Add row below" aria-label="Add row below">+</button><button class="rm-btn" data-del="'+i+'" title="Delete row" aria-label="Delete row">×</button></td></tr>'}).join('');
+  $('t1Body').innerHTML=S.t1.map(function(r,i){return '<tr data-i="'+i+'"><td class="sl">'+(i+1)+'</td><td><input type="date" data-req value="'+r.d+'"></td>'+S.techs.map(function(t){return '<td><input type="number" step="1" data-t="'+t+'" value="'+(r.a[t]||'')+'" placeholder="0"></td>'}).join('')+'<td class="num rt">—</td><td class="ra"><button class="rm-btn ad-btn" data-add="'+i+'" title="Add row below" aria-label="Add row below">+</button><button class="rm-btn" data-del="'+i+'" title="Delete row" aria-label="Delete row">×</button></td></tr>'}).join('');
   $('t1Foot').innerHTML='<tr class="total"><td></td><td>Total payment</td>'+S.techs.map(function(t){return '<td class="num" data-ct="'+t+'">—</td>'}).join('')+'<td class="num" id="t1all">—</td><td></td></tr>';
 }
 $('t1Body').addEventListener('input',function(e){var tr=e.target.closest('tr'),r=S.t1[tr.dataset.i];if(e.target.dataset.t)r.a[e.target.dataset.t]=e.target.value;else r.d=e.target.value;calc()});
@@ -237,17 +272,45 @@ $('t1Body').addEventListener('click',function(e){var a=e.target.closest('[data-a
 
 
 /* Surplus */
-$('sType').innerHTML='<option value="">-- Select type --</option>'+TYPES.map(function(t,i){return '<option value="'+(i+1)+'">'+(i+1)+'. '+t+'</option>'}).join('');
-$('sOn').onchange=function(){S.sOn=this.checked;$('sBox').hidden=!this.checked;$('t2Title').textContent='Table '+(this.checked?3:2)+': Revenue share due';calc()};
-$('sType').onchange=function(){S.sType=this.value;$('sOtherWrap').hidden=this.value!=='13'};
-$('sOther').oninput=function(){S.sOther=this.value};
+var ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+function roman(n){return ROM[n-1]||String(n)}
+function newRow(){return{d:'',from:'',fa:'',to:'',ta:'',x:{}}}
+function newType(){return{type:'',other:'',rows:[newRow()]}}
+function typeOpts(sel){return '<option value="">-- Select type --</option>'+TYPES.map(function(t,i){var v=String(i+1);return '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+v+'. '+t+'</option>'}).join('')}
 function techOpts(sel){return '<option value="">-- Select --</option>'+S.techs.map(function(t){return '<option value="'+t+'"'+(t===sel?' selected':'')+'>'+esc(tn(t))+'</option>'}).join('')}
+function syncSurplusUI(){$('sBox').hidden=!S.sOn;$('t3Panel').hidden=!S.sOn;$('t2Title').textContent='Table '+(S.sOn?4:2)+': Revenue share due'}
+$('sOn').onchange=function(){S.sOn=this.checked;syncSurplusUI();calc()};
+function cell(f,r){var v=cv(r,f);
+  if(f.t==='amt')return '<td><input type="number" step="1" data-f="'+f.k+'" data-req value="'+esc(v)+'" placeholder="0"></td>';
+  if(f.t==='tech'){var fk=f.k==='ttech'?'to':(f.k==='tech'?'tech':'from');return '<td><select data-f="'+fk+'" data-req>'+techOpts(v)+'</select></td>'}
+  return '<td><input type="text" data-x="'+f.k+'" data-req value="'+esc(v)+'" placeholder="'+(f.t==='fy'?'2024-25':'')+'"></td>'}
 function renderS(){
-  $('sBody').innerHTML=S.s.map(function(r,i){return '<tr data-i="'+i+'"><td class="sl">'+(i+1)+'</td><td><input type="date" data-f="d" value="'+r.d+'"></td><td><select data-f="from">'+techOpts(r.from)+'</select></td><td><input type="number" step="1" data-f="fa" value="'+r.fa+'" placeholder="0"></td><td><select data-f="to">'+techOpts(r.to)+'</select></td><td><input type="number" step="1" data-f="ta" value="'+r.ta+'" placeholder="0"></td><td class="ra"><button class="rm-btn ad-btn" data-add="'+i+'" title="Add row below" aria-label="Add row below">+</button><button class="rm-btn" data-del="'+i+'" title="Delete row" aria-label="Delete row">×</button></td></tr>'}).join('');
+  $('sTypes').innerHTML=S.s.map(function(ty,ti){
+    var cl=cols(ty);
+    return '<div class="stype" data-ti="'+ti+'"><div class="sthead"><span class="roman">'+roman(ti+1)+'.</span><div class="field"><label>Type of transfer adjustment</label><select data-f="type" data-req>'+typeOpts(ty.type)+'</select></div>'+(ty.type==='13'?'<div class="field ow"><label>Specify the type</label><input type="text" data-f="other" data-req value="'+esc(ty.other)+'" placeholder="Type the adjustment type"></div>':'')+'<button type="button" class="rm-btn" data-deltype="'+ti+'" title="Delete this type" aria-label="Delete this type">×</button></div>'
+    +'<div class="tbl-wrap"><table><thead><tr><th>Sl No</th><th>Date of payment</th>'+cl.map(function(f){return '<th'+(f.t==='amt'?' class="r"':'')+'>'+esc(f.l)+'</th>'}).join('')+'<th></th></tr></thead><tbody>'
+    +ty.rows.map(function(r,i){return '<tr data-i="'+i+'"><td class="sl">'+(i+1)+'</td><td><input type="date" data-f="d" data-req value="'+r.d+'"></td>'+cl.map(function(f){return cell(f,r)}).join('')+'<td class="ra"><button type="button" class="rm-btn ad-btn" data-add="'+i+'" title="Add row below" aria-label="Add row below">+</button><button type="button" class="rm-btn" data-del="'+i+'" title="Delete row" aria-label="Delete row">×</button></td></tr>'}).join('')
+    +'</tbody></table></div></div>'}).join('');
 }
-function sEv(e){var f=e.target.dataset.f;if(!f)return;S.s[e.target.closest('tr').dataset.i][f]=e.target.value;calc()}
-$('sBody').addEventListener('input',sEv);$('sBody').addEventListener('change',sEv);
-$('sBody').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){S.s.splice(+a.dataset.add+1,0,{d:'',from:'',fa:'',to:'',ta:''});renderS();return}var b=e.target.closest('[data-del]');if(!b)return;if(S.s.length>1)S.s.splice(+b.dataset.del,1);else S.s=[{d:'',from:'',fa:'',to:'',ta:''}];renderS();calc()});
+function sEv(e){var t=e.target,b=t.closest('.stype');if(!b)return;var ty=S.s[+b.dataset.ti],f=t.dataset.f,k=t.dataset.x;
+  if(!f&&!k)return;
+  if(f==='type'){if(ty.type===t.value)return;ty.type=t.value;if(t.value==='1'||t.value==='2')ty.rows.forEach(function(r){r.to=r.from});renderS();calc();return}
+  if(f==='other'){ty.other=t.value;calc();return}
+  var r=ty.rows[+t.closest('tr').dataset.i];
+  if(k){if(!r.x)r.x={};r.x[k]=t.value}
+  else if(f==='tech'){r.from=t.value;r.to=t.value}
+  else r[f]=t.value;
+  calc()}
+$('sTypes').addEventListener('input',sEv);$('sTypes').addEventListener('change',sEv);
+$('sTypes').addEventListener('click',function(e){
+  var dt=e.target.closest('[data-deltype]');
+  if(dt){if(S.s.length>1)S.s.splice(+dt.dataset.deltype,1);else S.s=[newType()];renderS();calc();return}
+  var b=e.target.closest('.stype');if(!b)return;var ty=S.s[+b.dataset.ti];
+  var a=e.target.closest('[data-add]');if(a){ty.rows.splice(+a.dataset.add+1,0,newRow());renderS();calc();return}
+  var d=e.target.closest('[data-del]');if(!d)return;
+  if(ty.rows.length>1)ty.rows.splice(+d.dataset.del,1);else ty.rows=[newRow()];
+  renderS();calc()});
+$('sAddType').onclick=function(){S.s.push(newType());renderS();calc()};
 
 
 /* Table 2 */
@@ -257,7 +320,7 @@ function wins(){var y=fyY();if(!y)return null;var z=y+1;return [[y+'-04-01',y+'-
 function qLabel(i){var w=wins();return QS[i]+(w?' ('+dmy(w[i][0])+' to '+dmy(w[i][1])+')':'')}
 function afterLabel(){var w=wins();return 'SUC charges paid after '+(w?dmy(w[3][1]).replace(/-/g,'.'):'15 April of the next year')}
 var afterShown=false;
-function payCalc(){var w=wins(),o={q:[{},{},{},{}],after:{}};S.techs.forEach(function(t){o.after[t]=0;o.q.forEach(function(x){x[t]=0})});if(!w)return o;function add(d,t,v){if(!d||!(t in o.after))return;for(var i=0;i<4;i++)if(d>=w[i][0]&&d<=w[i][1]){o.q[i][t]+=v;return}if(d>w[3][1])o.after[t]+=v}S.t1.forEach(function(r){S.techs.forEach(function(t){add(r.d,t,gv(r.a[t]))})});if(S.sOn)S.s.forEach(function(r){add(r.d,r.from,-gv(r.fa));add(r.d,r.to,gv(r.ta))});return o}
+function payCalc(){var w=wins(),o={q:[{},{},{},{}],after:{}};S.techs.forEach(function(t){o.after[t]=0;o.q.forEach(function(x){x[t]=0})});if(!w)return o;function add(d,t,v){if(!d||!(t in o.after))return;for(var i=0;i<4;i++)if(d>=w[i][0]&&d<=w[i][1]){o.q[i][t]+=v;return}if(d>w[3][1])o.after[t]+=v}finalRows().forEach(function(r){S.techs.forEach(function(t){if(r.a[t])add(r.d,t,r.a[t])})});return o}
 function hasAfter(){var a=payCalc().after,s=0;S.techs.forEach(function(t){s+=Math.abs(a[t])});return s>.5}
 function dueOf(q,t){return t==='access'?gv(g2('due',q,t)):gv(g2('agr',q,t))*gv(g2('rate',q,t))/100}
 function g2(k,q,t){var v=S.t2[k2(k,q,t)];if(v!==undefined)return v;return k==='rate'?TECH.filter(function(x){return x.id===t})[0].r:''}
@@ -285,12 +348,25 @@ function renderT2(){
 $('t2Body').addEventListener('input',function(e){var d=e.target.dataset;if(!d.k)return;S.t2[k2(d.k,d.q,d.t)]=e.target.value;calc()});
 
 /* calculations */
+function outsideFY(d){var y=fyY();if(!y||!d)return false;return d<y+'-04-01'||d>(y+1)+'-03-31'}
+function finalRows(){
+  var rows=[];
+  S.t1.forEach(function(r){
+    var a={},any=false;S.techs.forEach(function(t){a[t]=gv(r.a[t]);if(a[t])any=true});
+    if(!r.d&&!any)return;
+    rows.push({src:'Table 1',d:r.d,a:a,out:false})});
+  if(S.sOn)S.s.forEach(function(ty,ti){ty.rows.forEach(function(r){
+    var fa=gv(r.fa),ta=gv(r.ta);if(!fa&&!ta)return;
+    var a={},o=outsideFY(r.d),skip=false;S.techs.forEach(function(t){a[t]=0});
+    if(r.from in a){if(o){if(fa)skip=true}else a[r.from]-=fa}
+    if(r.to in a)a[r.to]+=ta;
+    rows.push({src:'Type '+roman(ti+1),d:r.d,a:a,out:skip})})});
+  return rows}
 function t1Calc(){
-  var col={},all=0;S.techs.forEach(function(t){col[t]=0});
+  var col={},adj={},all=0,tot=0;S.techs.forEach(function(t){col[t]=0;adj[t]=0});
   S.t1.forEach(function(r){S.techs.forEach(function(t){var v=gv(r.a[t]);col[t]+=v;all+=v})});
-  var adj={};S.techs.forEach(function(t){adj[t]=col[t]});
-  if(S.sOn)S.s.forEach(function(r){if(r.from in adj)adj[r.from]-=gv(r.fa);if(r.to in adj)adj[r.to]+=gv(r.ta)});
-  var tot=0;S.techs.forEach(function(t){tot+=adj[t]});
+  finalRows().forEach(function(r){S.techs.forEach(function(t){adj[t]+=r.a[t]})});
+  S.techs.forEach(function(t){tot+=adj[t]});
   return{col:col,all:all,adj:adj,tot:tot};
 }
 function t2Calc(){
@@ -304,7 +380,12 @@ function calc(){
   document.querySelectorAll('#t1Body tr').forEach(function(tr,i){var s=0;T.forEach(function(t){s+=gv(S.t1[i].a[t])});tr.querySelector('.rt').textContent=fmt(s)});
   document.querySelectorAll('[data-ct]').forEach(function(e){e.textContent=fmt(c.col[e.dataset.ct])});
   $('t1all').textContent=fmt(c.all);
+  var fr=finalRows();
+  $('t3Head').innerHTML='<tr><th>Sl No</th><th>Payment date</th><th>Source</th>'+T.map(function(t){return '<th class="r">'+esc(tn(t))+'</th>'}).join('')+'<th class="r">Total</th></tr>';
+  $('t3Body').innerHTML=fr.map(function(x,i){var s=0;T.forEach(function(t){s+=x.a[t]});return '<tr><td class="sl">'+(i+1)+'</td><td>'+dmy(x.d)+'</td><td>'+esc(x.src)+'</td>'+T.map(function(t){return '<td class="num">'+fmt(x.a[t])+'</td>'}).join('')+'<td class="num">'+fmt(s)+'</td></tr>'}).join('');
+  $('t3Foot').innerHTML='<tr class="total"><td></td><td colspan="2">Final payment for the FY</td>'+T.map(function(t){return '<td class="num">'+fmt(c.adj[t])+'</td>'}).join('')+'<td class="num">'+fmt(c.tot)+'</td></tr>';
   $('afterBox').innerHTML=T.map(function(t){return '<div class="cr"><span class="k">Total Payment Towards '+esc(tn(t))+' (After SP Adjustment)</span><span class="v">'+fmt(c.adj[t])+'</span></div>'}).join('')+'<div class="cr strong"><span class="k">Total Payment</span><span class="v">'+fmt(c.tot)+'</span></div>';
+  flash();
   var r=t2Calc();
   r.dq.forEach(function(x){var e=$('due'+x[0]+x[1]);if(e)e.textContent=fmt(x[2]);var p=$('paid'+x[0]+x[1]);if(p)p.textContent=fmt(x[3])});
   T.forEach(function(t){var a=$('aft'+t);if(a)a.textContent=fmt(r.pq.after[t])});
@@ -325,11 +406,15 @@ function buildPrint(){
   if(S.notes.trim())h+='<div style="margin-top:5px;white-space:pre-wrap"><b>Notes:</b> '+esc(S.notes)+'</div>';
   h+='</div>';
   if(S.sOn){
-    var ty=S.sType==='13'?(S.sOther||'Other'):(S.sType?TYPES[S.sType-1]:'—');
-    h+='<div class="ps-box"><h3>Table 2: Details of Surplus Adjustment</h3>Type of transfer adjustment: <b>'+esc(ty)+'</b><table style="margin-top:5px"><thead><tr><th>Sl</th><th>Date of payment</th><th>From</th><th class="r">Payment</th><th>To</th><th class="r">Payment</th></tr></thead><tbody>'+S.s.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+dmy(x.d)+'</td><td>'+(x.from?esc(tn(x.from)):'—')+'</td><td class="r">'+fmt(gv(x.fa))+'</td><td>'+(x.to?esc(tn(x.to)):'—')+'</td><td class="r">'+fmt(gv(x.ta))+'</td></tr>'}).join('')+'</tbody></table>'+adjHtml+'</div>';
+    h+='<div class="ps-box"><h3>Table 2: Details of Surplus Adjustment</h3>';
+    S.s.forEach(function(ty,ti){
+      var nm=ty.type==='13'?(ty.other||'Other'):(ty.type?TYPES[ty.type-1]:'—'),cl=cols(ty);
+      h+='<div style="margin-top:5px"><b>'+roman(ti+1)+'. '+esc(nm)+'</b></div><table><thead><tr><th>Sl</th><th>Date of payment</th>'+cl.map(function(f){return '<th'+(f.t==='amt'?' class="r"':'')+'>'+esc(f.l)+'</th>'}).join('')+'</tr></thead><tbody>'+ty.rows.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+dmy(x.d)+'</td>'+cl.map(function(f){var v=cv(x,f);if(f.t==='amt')return '<td class="r">'+fmt(gv(v))+'</td>';if(f.t==='tech')return '<td>'+(v&&S.techs.indexOf(v)>-1?esc(tn(v)):'—')+'</td>';return '<td>'+esc(v||'—')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'});
+    h+='</div>';
+    var fr=finalRows();
+    h+='<div class="ps-box"><h3>Table 3: Final payment details for the FY (after surplus adjustment)</h3><table><thead><tr><th>Sl</th><th>Payment date</th><th>Source</th>'+T.map(function(t){return '<th class="r">'+esc(tn(t))+'</th>'}).join('')+'<th class="r">Total</th></tr></thead><tbody>'+fr.map(function(x,i){var sm=0;T.forEach(function(t){sm+=x.a[t]});return '<tr><td>'+(i+1)+'</td><td>'+dmy(x.d)+'</td><td>'+esc(x.src)+'</td>'+T.map(function(t){return '<td class="r">'+fmt(x.a[t])+'</td>'}).join('')+'<td class="r">'+fmt(sm)+'</td></tr>'}).join('')+'<tr class="tt"><td></td><td colspan="2">Final payment for the FY</td>'+T.map(function(t){return '<td class="r">'+fmt(c.adj[t])+'</td>'}).join('')+'<td class="r">'+fmt(c.tot)+'</td></tr></tbody></table>'+adjHtml+'</div>';
   }
-  if(!S.sOn)h+='<div class="ps-box">'+adjHtml+'</div>';
-  h+='<div class="ps-box"><h3>Table '+(S.sOn?3:2)+': Revenue share due</h3><table><thead><tr><th>Particulars</th>'+T.map(function(t){return '<th class="r">'+esc(tn(t))+'</th>'}).join('')+'</tr></thead><tbody>';
+  h+='<div class="ps-box"><h3>Table '+(S.sOn?4:2)+': Revenue share due</h3><table><thead><tr><th>Particulars</th>'+T.map(function(t){return '<th class="r">'+esc(tn(t))+'</th>'}).join('')+'</tr></thead><tbody>';
   function pr(l,fn,cls){h+='<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td>'+T.map(function(t){return '<td class="r">'+fn(t)+'</td>'}).join('')+'</tr>'}
   QS.forEach(function(q,i){
     h+='<tr class="tt"><td colspan="'+(T.length+1)+'">'+qLabel(i)+'</td></tr>';
@@ -355,19 +440,16 @@ window.addEventListener('beforeprint',buildPrint);
 $('resetBtn').onclick=function(){
   if(!confirm('Clear all entries on this tab?'))return;
   S=fresh();
-  ['lic','fy','otherName','notes','sOther'].forEach(function(i){$(i).value=''});
-  $('sOn').checked=false;$('sBox').hidden=true;$('t2Title').textContent='Table 2: Revenue share due';$('sType').value='';$('sOtherWrap').hidden=true;
-  syncTechUI();renderAll();
+  applyForm();
 };
 /* tabs: every tab is an independent copy of the whole page state */
 var tabs=[],ai=0,st=null;
 function applyForm(){
   $('lic').value=S.lic;$('fy').value=S.fy;$('otherName').value=S.other;$('notes').value=S.notes;
-  $('sOn').checked=!!S.sOn;$('sBox').hidden=!S.sOn;$('sType').value=S.sType;$('sOtherWrap').hidden=S.sType!=='13';$('sOther').value=S.sOther;
-  $('t2Title').textContent='Table '+(S.sOn?3:2)+': Revenue share due';
+  $('sOn').checked=!!S.sOn;syncSurplusUI();
   syncTechUI();renderAll();
 }
-function norm(o){var f=fresh();for(var k in f)if(!(k in o))o[k]=f[k];return o}
+function norm(o){var f=fresh();for(var k in f)if(!(k in o))o[k]=f[k];if(o.s&&o.s.length&&!('rows' in o.s[0]))o.s=[{type:o.sType||'',other:o.sOther||'',rows:o.s}];(o.s||[]).forEach(function(ty){migrateTy(ty);ty.rows.forEach(function(r){if(!r.x)r.x={}})});return o}
 function saveTabs(){try{tabs[ai]=S;localStorage.setItem('suc_tabs',JSON.stringify({a:ai,t:tabs}))}catch(e){}}
 function sched(){clearTimeout(st);st=setTimeout(saveTabs,300)}
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,sched)});
@@ -390,6 +472,53 @@ function closeTab(i){
   if(i<ai)ai--;else if(ai>=tabs.length)ai=tabs.length-1;
   S=tabs[ai];applyForm();renderTabs();saveTabs();
 }
+/* .suc export / import */
+function migrateTy(ty){
+  if(ty.x&&typeof ty.x==='object'){
+    (ty.rows||[]).forEach(function(r){if(!r.x||typeof r.x!=='object')r.x={};Object.keys(ty.x).forEach(function(k){var v=ty.x[k];
+      if(k==='tech'||k==='ftech'){if(!r.from)r.from=v;if(k==='tech'&&!r.to)r.to=v}
+      else if(k==='ttech'){if(!r.to)r.to=v}
+      else if(!(k in r.x))r.x[k]=v})});
+  }
+  delete ty.x;
+}
+function sanitize(o){
+  var f=fresh(),ids=TECH.map(function(t){return t.id});
+  function str(v){return typeof v==='string'?v:(typeof v==='number'?String(v):'')}
+  f.lic=str(o.lic);f.fy=str(o.fy);f.other=str(o.other);f.notes=str(o.notes);f.sOn=!!o.sOn;
+  if(Array.isArray(o.techs)){var t=o.techs.filter(function(x){return ids.indexOf(x)>-1});if(t.length)f.techs=t}
+  if(Array.isArray(o.t1)&&o.t1.length)f.t1=o.t1.map(function(r){r=r||{};var a={};if(r.a&&typeof r.a==='object')ids.forEach(function(k){if(k in r.a)a[k]=str(r.a[k])});return{d:str(r.d),a:a}});
+  var XK={};TSPEC.forEach(function(sp){sp.s.concat(sp.f,sp.t).forEach(function(fl){if(fl.t!=='tech')XK[fl.k]=1})});
+  if(Array.isArray(o.s)&&o.s.length)f.s=o.s.map(function(ty){
+    ty=(ty&&typeof ty==='object')?ty:{};if(!Array.isArray(ty.rows)||!ty.rows.length)ty.rows=[{}];
+    ty.rows=ty.rows.map(function(r){return(r&&typeof r==='object')?r:{}});
+    migrateTy(ty);var ty2=str(ty.type);
+    return{type:/^([1-9]|1[0-3])$/.test(ty2)?ty2:'',other:str(ty.other),rows:ty.rows.map(function(r){var x={};if(r.x&&typeof r.x==='object')Object.keys(r.x).forEach(function(k){if(Object.prototype.hasOwnProperty.call(XK,k))x[k]=str(r.x[k])});return{d:str(r.d),from:str(r.from),fa:str(r.fa),to:str(r.to),ta:str(r.ta),x:x}})}});
+  if(o.t2&&typeof o.t2==='object')Object.keys(o.t2).forEach(function(k){if(/^(rate|agr|due)\|[0-3]\|[a-z]+$/.test(k))f.t2[k]=str(o.t2[k])});
+  return f;
+}
+function sucName(){return ((S.lic||'assessment')+'_'+(S.fy||'FY')).replace(/[^A-Za-z0-9\-]+/g,'_').replace(/^_+|_+$/g,'')+'.suc'}
+function doExport(){
+  var txt='SUC-ASSESSMENT-DATA v1\n'+JSON.stringify(S,null,1)+'\n';
+  var u=URL.createObjectURL(new Blob([txt],{type:'text/plain'})),a=document.createElement('a');
+  a.href=u;a.download=sucName();document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u)},1000);
+}
+function doImport(file){
+  var rd=new FileReader();
+  rd.onload=function(){
+    var t=String(rd.result||''),i=t.indexOf('{'),o=null;
+    if(t.indexOf('SUC-ASSESSMENT-DATA')<0||i<0){alert('This is not a valid .suc file.');return}
+    try{o=JSON.parse(t.slice(i))}catch(x){alert('This .suc file could not be read.');return}
+    if(!o||typeof o!=='object'||Array.isArray(o)){alert('This .suc file could not be read.');return}
+    if(JSON.stringify(S)!==JSON.stringify(fresh())&&!confirm('Replace the entries on this tab with the data from the file?'))return;
+    S=sanitize(o);tabs[ai]=S;applyForm();saveTabs();
+  };
+  rd.readAsText(file);
+}
+document.querySelectorAll('[data-act="export"]').forEach(function(b){b.onclick=doExport});
+document.querySelectorAll('[data-act="import"]').forEach(function(b){b.onclick=function(){$('sucFile').click()}});
+$('sucFile').addEventListener('change',function(){if(this.files&&this.files[0])doImport(this.files[0]);this.value=''});
 (function(){try{var d=JSON.parse(localStorage.getItem('suc_tabs'));if(d&&d.t&&d.t.length){tabs=d.t.map(norm);ai=Math.min(Math.max(d.a||0,0),tabs.length-1);S=tabs[ai]}}catch(e){}if(!tabs.length)tabs=[S]})();
 applyForm();renderTabs();
 })();
