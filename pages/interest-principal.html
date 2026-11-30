@@ -1310,6 +1310,19 @@
                 <option value="OTHER">OTHER</option>
               </select>
             </div>
+            <div class="field">
+              <label for="assessMode">Mode of Assessment</label>
+              <select id="assessMode">
+                <option value="" selected>-- Select Mode --</option>
+                <option value="As per CCA, Kerala">As per CCA, Kerala</option>
+                <option value="As per Licensee">As per Licensee</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field" id="assessModeOtherWrap" style="display:none;">
+              <label for="assessModeOther">Specify other mode of assessment</label>
+              <input type="text" id="assessModeOther" placeholder="Specify mode of assessment">
+            </div>
           </div>
           <!-- ===== END NEW: BASIC DETAILS CARD ===== -->
 
@@ -1395,7 +1408,11 @@
               <label for="asOnDate">Interest calculated as on</label>
               <input type="date" id="asOnDate">
             </div>
-            <div class="btn-row">
+            </div>
+
+          <div class="panel">
+            <h2>Actions</h2>
+            <div class="btn-row" style="margin-top:0;">
               <button class="primary" id="calcBtn">Calculate</button>
               <button class="ghost" id="resetBtn" title="Load the worked example">Reset</button>
             </div>
@@ -1403,6 +1420,11 @@
               <button class="ghost" id="printBtn" style="flex:1;">Print / save PDF</button>
               <button class="ghost" id="xlsxBtn" style="flex:1;">Export to Excel</button>
             </div>
+            <div class="btn-row">
+              <button class="ghost" id="sucExportBtn" style="flex:1;">Export .suc</button>
+              <button class="ghost" id="sucImportBtn" style="flex:1;">Import .suc</button>
+            </div>
+            <input type="file" id="sucFileInput" accept=".suc,text/plain" style="display:none;">
             <div class="input-hint">The Excel export fills the fields of your <b>Template.xlsx</b> — sheet “5. Interest Sheet (N)” — with this run's figures.</div>
           </div>
         </div>
@@ -2218,6 +2240,8 @@
           licenseeName: document.getElementById('licenseeName').value,
           basicFy: document.getElementById('basicFy').value,
           technology: document.getElementById('technology').value,
+          assessMode: document.getElementById('assessMode').value,
+          assessModeOther: document.getElementById('assessModeOther').value,
           fyYear: document.getElementById('fyYear').value,
           dues: quarterDefs.reduce((o, q) => { o[q.id] = document.getElementById('due_' + q.id).value; return o; }, {}),
           q4rule: document.getElementById('q4rule').value,
@@ -2240,6 +2264,9 @@
         document.getElementById('licenseeName').value = state.licenseeName ?? '';
         document.getElementById('basicFy').value = state.basicFy ?? '';
         document.getElementById('technology').value = state.technology ?? '';
+        document.getElementById('assessMode').value = state.assessMode ?? '';
+        document.getElementById('assessModeOther').value = state.assessModeOther ?? '';
+        toggleAssessOther();
         document.getElementById('fyYear').value = state.fyYear ?? 2020;
         quarterDefs.forEach(q => {
           document.getElementById('due_' + q.id).value = (state.dues && state.dues[q.id]) || '';
@@ -2752,6 +2779,7 @@
         html += `<div class="ps-kv"><span class="k">Licensee</span><span class="v">${licenseeName ? escHtml(licenseeName) : '—'}</span></div>`;
         html += `<div class="ps-kv"><span class="k">Financial Year</span><span class="v">${basicFy ? escHtml(basicFy) : '—'}</span></div>`;
         html += `<div class="ps-kv"><span class="k">Technology</span><span class="v">${technology ? escHtml(technology) : '—'}</span></div>`;
+        html += `<div class="ps-kv"><span class="k">Mode of Assessment</span><span class="v">${assessModeText() ? escHtml(assessModeText()) : '—'}</span></div>`;
         html += `</div>`;
 
         html += `<div class="ps-card"><h3>Financial Year &amp; Dues</h3>`;
@@ -3216,6 +3244,63 @@
         addPaymentRow('', '');
       }
 
+      /* ============================================================
+         MODE OF ASSESSMENT + .suc EXPORT / IMPORT
+         ============================================================ */
+      function toggleAssessOther() {
+        const isOther = document.getElementById('assessMode').value === 'Other';
+        document.getElementById('assessModeOtherWrap').style.display = isOther ? 'block' : 'none';
+      }
+      function assessModeText() {
+        const m = document.getElementById('assessMode').value;
+        if (m === 'Other') {
+          const o = document.getElementById('assessModeOther').value.trim();
+          return o ? 'Other: ' + o : 'Other';
+        }
+        return m;
+      }
+      const SUC_KEYS = ['licenseeName','basicFy','technology','assessMode','assessModeOther',
+        'fyYear','dues','q4rule','q4custom','ratePct','method','rateSchedule','moratorium','asOnDate','payments'];
+      function exportSuc() {
+        const s = collectRawInputs();
+        const data = { app: 'SUC Interest on Principal', version: 1 };
+        SUC_KEYS.forEach(k => { data[k] = s[k]; });
+        const modeRaw = s.assessMode === 'Other' ? (s.assessModeOther || 'Other') : s.assessMode;
+        const modeLabel = String(modeRaw || '').trim().replace(/[\\\/:*?"<>|]+/g, '-');
+        const fileName = 'INTEREST ON PRINCIPAL' + (modeLabel ? '_' + modeLabel : '') + '.suc';
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      }
+      function importSucFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          let parsed = null;
+          try { parsed = JSON.parse(String(reader.result)); } catch (e) { parsed = null; }
+          if (!parsed || typeof parsed !== 'object' || !parsed.dues || !Array.isArray(parsed.payments)) {
+            alert('This file is not a valid .suc file.');
+            return;
+          }
+          const state = collectRawInputs();
+          SUC_KEYS.forEach(k => {
+            if (parsed[k] === undefined || parsed[k] === null) return;
+            if (k === 'asOnDate' && !parsed[k]) return;
+            state[k] = parsed[k];
+          });
+          applyRawInputs(state);
+          document.getElementById('q4customWrap').style.display =
+            document.getElementById('q4rule').value === 'custom' ? 'block' : 'none';
+          refreshDueDateLabels();
+          calculate();
+        };
+        reader.onerror = function () { alert('Could not read the selected file.'); };
+        reader.readAsText(file);
+      }
+
       /* ---------------- wire up ---------------- */
       function init() {
         buildQuarterInputsUI();
@@ -3268,6 +3353,17 @@
         document.getElementById('printBtn').addEventListener('click', () => { buildPrintSheet(); window.print(); });
         window.addEventListener('beforeprint', buildPrintSheet);
         document.getElementById('xlsxBtn').addEventListener('click', exportExcel);
+        document.getElementById('assessMode').addEventListener('change', () => { toggleAssessOther(); saveState(); });
+        document.getElementById('assessModeOther').addEventListener('input', saveState);
+        document.getElementById('sucExportBtn').addEventListener('click', exportSuc);
+        document.getElementById('sucImportBtn').addEventListener('click', () => {
+          const fi = document.getElementById('sucFileInput');
+          fi.value = '';
+          fi.click();
+        });
+        document.getElementById('sucFileInput').addEventListener('change', (e) => {
+          importSucFile(e.target.files && e.target.files[0]);
+        });
         document.getElementById('freshStartBtn').addEventListener('click', freshStart);
         document.getElementById('resetBtn').addEventListener('click', () => {
           if (!confirm('Load the worked example into this tab? Current values will be replaced.')) return;
