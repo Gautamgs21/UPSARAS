@@ -16,13 +16,30 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased;transition:var(--transition)}
 .wrap{width:100%;padding:28px 32px 70px}
 @media(max-width:760px){.wrap{padding:16px 14px 50px}}
-.masthead{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.eyebrow{font-size:11.5px;letter-spacing:.04em;color:var(--brass);margin-bottom:8px;text-transform:uppercase}
-h1{font-family:var(--font-serif);font-weight:600;font-size:28px;margin:0 0 6px;line-height:1.15}
-.mh-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.masthead{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.brand-logo{width:42px;height:42px;border-radius:8px;border:1px solid var(--brass);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:var(--brass);font-family:var(--font-serif);background:var(--paper-raised)}
+.eyebrow{font-size:11.5px;letter-spacing:.04em;color:var(--brass);margin-bottom:4px;text-transform:uppercase}
+h1{font-family:var(--font-serif);font-weight:600;font-size:24px;margin:0;line-height:1.15}
+.subtitle{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.mh-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-group{display:flex;border:1px solid var(--line);border-radius:40px;background:var(--paper-raised);overflow:hidden;align-items:stretch}
+.btn-group-item{border:none;background:transparent;padding:7px 14px;font-size:12px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;transition:var(--transition)}
+.btn-group-item:hover{background:var(--paper);color:var(--brass)}
+.btn-divider{width:1px;background:var(--line)}
+.btn-action{border:1px solid var(--line);border-radius:40px;background:transparent;padding:7px 14px;font-size:12px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;transition:var(--transition)}
+.btn-action:hover{border-color:var(--brass);color:var(--brass)}
+.btn-primary{border-radius:40px;padding:7px 16px;border:none;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;transition:var(--transition);background:var(--ink);color:var(--paper-raised)}
+.btn-primary:hover{background:var(--brass);color:#1a1200}
+:root[data-theme="dark"] .btn-primary{background:var(--ink);color:var(--paper)}
+:root[data-theme="dark"] .btn-primary:hover{background:var(--brass);color:#1a1200}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .btn-primary{background:var(--ink);color:var(--paper)}}
 .theme-toggle{display:flex;gap:4px;background:var(--paper-raised);border:1px solid var(--line);border-radius:40px;padding:3px}
-.theme-toggle button{font:500 11.5px var(--font-sans);padding:6px 14px;border-radius:40px;border:none;background:transparent;color:var(--ink-soft);cursor:pointer;transition:var(--transition)}
+.theme-toggle button{font:500 11.5px var(--font-sans);padding:6px 12px;border-radius:40px;border:none;background:transparent;color:var(--ink-soft);cursor:pointer;transition:var(--transition)}
 .theme-toggle button.active{background:var(--ink);color:var(--paper-raised)}
+:root[data-theme="dark"] .theme-toggle button.active{background:var(--ink);color:var(--paper)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .theme-toggle button.active{background:var(--ink);color:var(--paper)}}
+
 .grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .3s ease,gap .3s ease}
 .grid>*{min-width:0}
 #sidebar{display:flex;flex-direction:column;gap:12px}
@@ -45,15 +62,9 @@ body.sc .sidebar-toggle .label{writing-mode:vertical-rl;transform:rotate(180deg)
 label{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:4px;font-weight:500}
 input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:13.5px var(--font-sans);transition:var(--transition)}
 input[type=number]{text-align:right;font-family:var(--font-mono)}
-textarea{min-height:76px;resize:vertical;line-height:1.45}
+textarea{min-height:60px;resize:vertical;line-height:1.45;font-family:var(--font-sans)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px;border-color:var(--brass)}
 .field{margin-bottom:14px}.field:last-child{margin-bottom:0}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-button.primary{flex:1;padding:11px 14px;background:var(--ink);color:var(--paper-raised);border:none;border-radius:3px;font:600 13.5px var(--font-sans);cursor:pointer;transition:var(--transition)}
-button.primary:hover{background:var(--brass);color:#1a1200}
-button.ghost{padding:9px 14px;background:transparent;color:var(--ink-soft);border:1px solid var(--line);border-radius:3px;font:13px var(--font-sans);cursor:pointer;transition:var(--transition)}
-button.ghost:hover{border-color:var(--ink);color:var(--ink)}
-button.ghost.warn:hover{border-color:var(--red);color:var(--red)}
 .stack{display:flex;flex-direction:column;gap:16px}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
 table{width:100%;border-collapse:collapse;table-layout:fixed;}
@@ -71,26 +82,46 @@ tr.total td{font-weight:700;border-top:1px solid var(--ink);border-bottom:none;b
 td.ra{white-space:nowrap;text-align:center;}
 .add-row-btn{margin-top:10px;width:100%;padding:9px;border:1px dashed var(--line);background:transparent;color:var(--ink-soft);border-radius:2px;cursor:pointer;font:12.5px var(--font-sans)}
 .add-row-btn:hover{border-color:var(--brass);color:var(--brass)}
+.add-row-btn:disabled{opacity:.45;cursor:not-allowed}
 .calc{border:1px solid var(--line);border-radius:var(--radius);padding:2px 14px;margin-top:14px;background:var(--paper)}
 [hidden]{display:none!important}
 #printSheet{display:none}
-@page{size:A4 portrait;margin:10mm 9mm}
+@page{size:A4 portrait;margin:12mm 10mm}
 @media print{
  html,body{background:#fff!important;color:#000!important}
  .wrap>.masthead,.wrap>.grid,.wrap>.tabbar{display:none!important}
  .wrap{padding:0}
  #printSheet{display:block!important;font-size:8.5pt;color:#000}
- #printSheet *{color:#000!important;background:transparent!important}
+ #printSheet *{color:#000!important}
 }
 .ps-h{border-bottom:2.5px solid #000;padding-bottom:4px;margin-bottom:8px}
-.ps-h b{font-size:8.5pt}.ps-h h1{font-size:13pt;margin:0}
-.ps-box{border:2px solid #000;padding:5px 8px 7px;margin-bottom:8px;break-inside:avoid}
-.ps-box h3{font-size:8.5pt;text-transform:uppercase;margin:0 0 5px;border-bottom:1.5px solid #000;padding-bottom:3px}
-.ps-box table{font-size:8pt;table-layout:fixed;width:100%;}
-.ps-box th{padding:4px 2px;border-bottom:1px solid #000;font-size:8pt;text-align:center;vertical-align:middle;white-space:normal;}
-.ps-box td{padding:3px 2px;border-bottom:.4px solid #999;white-space:nowrap;}
-.ps-box .r{text-align:right}
-.ps-box tr.tt td{font-weight:700;border-top:1px solid #000}
+.ps-h b{font-size:8.5pt;letter-spacing:.5px}.ps-h h1{font-size:14pt;margin:2px 0 0}
+#printSheet{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Aptos Serif",serif}
+#printSheet table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:8pt}
+#printSheet th,#printSheet td{border:1px solid #000;padding:4px 5px;vertical-align:middle;white-space:normal;word-wrap:break-word;overflow-wrap:anywhere;text-align:left;line-height:1.3}
+#printSheet th{background:#e9e9e9!important;font-weight:700;text-align:center}
+#printSheet thead{display:table-header-group}
+#printSheet tr{break-inside:avoid;page-break-inside:avoid}
+#printSheet .c{text-align:center}
+#printSheet .r{text-align:right}
+#printSheet .b{font-weight:700}
+#printSheet tr.tt td{font-weight:700;background:#f3f3f3!important}
+#printSheet tr.hl td{font-weight:700;background:#f3f3f3!important}
+#printSheet table.ps-meta td{border:1px solid #000}
+#printSheet table.ps-meta td.k{width:18%;font-weight:700;background:#f3f3f3!important}
+#printSheet table.ps-meta td.v{width:32%}
+.ps-sec{font-size:10pt;font-weight:700;border-bottom:1.5px solid #000;margin:12px 0 8px;padding-bottom:2px;break-after:avoid;page-break-after:avoid}
+.ps-tbl{margin-bottom:12px;break-inside:avoid;page-break-inside:avoid}
+.ps-tbl.flow{break-inside:auto;page-break-inside:auto}
+.ps-cap{font-size:9pt;margin:0 0 4px;break-after:avoid;page-break-after:avoid}
+.ps-cap b{margin-right:2px}
+.ps-note{border:1px solid #000;padding:5px 7px;margin:6px 0 12px;font-size:8pt;break-inside:avoid;white-space:pre-wrap}
+.ps-note b{display:block;margin-bottom:2px}
+.tbl-wrap td,.tbl-wrap th{vertical-align:middle}
+.mrs-q{font-weight:400;font-size:10.5px;line-height:1.35}
+.mrs-tbl td.num{text-align:right;font-family:var(--font-mono);white-space:nowrap}
+.mrs-tbl td.fx{background:var(--brass-soft)}
+.mrs-in{text-align:right !important;font-family:var(--font-mono)}
 
 /* Specific table adjustments for on-screen */
 #table31 td input { text-align: center; }
@@ -102,17 +133,127 @@ td.ra{white-space:nowrap;text-align:center;}
 .input-group span { color: var(--ink-soft); font-weight: 500; }
 .input-group input { border: none; background: transparent; padding-left: 4px; outline: none; }
 .input-group input:focus { outline: none; }
+
+/* ==== Applicability checkboxes ==== */
+.chk{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;padding:7px 0;margin:0;line-height:1.3}
+.chk input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--brass);cursor:pointer;flex:0 0 auto}
+.sub-chk{margin:2px 0 2px 8px;padding-left:14px;border-left:2px solid var(--line-soft)}
+.hint{font-size:13px;color:var(--ink-soft);margin:0;line-height:1.55;}
+.sub-h{font-size:14px;font-weight:600;margin:0 0 8px;}
+
+/* ==== Floor tables ==== */
+.floor-block{margin-bottom:26px}
+.floor-block:last-child{margin-bottom:0}
+.floor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.floor-title-group{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.floor-head h3{font-size:13.5px;font-weight:600;margin:0;line-height:1.4}
+.floor-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.floor-del{flex:0 0 auto}
+.round-add{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--teal);background:var(--teal-soft);color:var(--teal);font:700 19px/1 var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:var(--transition);flex:0 0 auto}
+.round-add:hover:not(:disabled){background:var(--teal);color:var(--paper-raised)}
+.round-add:disabled{opacity:.35;cursor:not-allowed}
+.floor-empty{display:flex;align-items:center;gap:14px;padding:16px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--paper)}
+.floor-empty .hint{margin:0;flex:1}
+.floor-tbl th{font-size:11px;padding:8px 5px;line-height:1.25}
+.floor-tbl td{padding:4px}
+.floor-tbl td input,.floor-tbl td select{padding:5px 4px;font-size:12px;text-align:center}
+.floor-tbl td input[type=date]{font-size:11.5px}
+.floor-tbl td.sl{width:auto}
+
+/* Editable label */
+.editable-label{cursor:text;border-bottom:1px dashed var(--line);padding:0 2px;transition:border-color .15s ease,background .15s ease;font-weight:600}
+.editable-label:hover{background:var(--brass-soft);border-bottom-color:var(--brass)}
+.label-input{font-size:13.5px;font-weight:600;padding:2px 5px;border:1px solid var(--brass);border-radius:2px;background:var(--paper);color:var(--ink);min-width:140px;outline:none}
+
+/* Meta area under floor table */
+.floor-meta{margin-top:10px;padding:10px 12px 12px;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--paper)}
+.floor-questions{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.q-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft)}
+.q-input{flex:1 1 220px;min-width:160px;font-size:12px;padding:5px 7px;text-align:left}
+.q-opt{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--ink);margin:0;padding:3px 9px;border:1px solid var(--line);border-radius:3px;background:var(--paper-raised);transition:var(--transition);font-weight:500;flex:0 0 auto}
+.q-opt input[type=radio]{margin:0;accent-color:var(--brass);cursor:pointer}
+.q-opt:hover{border-color:var(--brass)}
+.q-opt:has(input:checked){border-color:var(--brass);background:var(--brass-soft)}
+.q-del{flex:0 0 auto}
+.add-q-btn{align-self:flex-start;margin-top:1px;padding:6px 11px;border:1px dashed var(--line);background:transparent;color:var(--ink-soft);border-radius:3px;cursor:pointer;font:12px var(--font-sans);display:inline-flex;align-items:center;gap:6px;transition:var(--transition)}
+.add-q-btn:hover{border-color:var(--brass);color:var(--brass)}
+.floor-notes label{margin-bottom:4px}
+.floor-notes textarea{font-size:12.5px}
+
+/* Global Q&A section */
+.global-qa{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-raised)}
+.global-qa h3{font-size:14px;font-weight:600;margin:0 0 12px;}
+
+/* Weighted Average Table */
+.wa-head{font-size:13.5px;font-weight:600;margin:24px 0 10px;line-height:1.4;}
+.wa-tbl th{font-size:11px;padding:8px 5px;line-height:1.25}
+.wa-tbl td{padding:4px}
+.wa-tbl td input{padding:5px 4px;font-size:12px;text-align:center}
+
+.suc-in{text-align:right !important;font-family:var(--font-mono)}
+.suc-tbl-hint{font-size:11.5px;color:var(--ink-soft);margin:6px 2px 0}
+.suc-agr-row{cursor:context-menu}
+.suc-sub{color:var(--ink-soft)}
+#sucCtx{position:fixed;z-index:9999;min-width:150px;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,.18);padding:4px 0;display:none;font-size:13px}
+#sucCtx button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 14px;font:inherit;color:var(--ink);cursor:pointer}
+#sucCtx button:hover:not(:disabled){background:var(--brass-soft)}
+#sucCtx button:disabled{color:var(--ink-soft);opacity:.5;cursor:not-allowed}
+/* Floor SUC Calculation Table */
+.floor-suc-tbl th { font-size: 12px; padding: 10px 8px; }
+.floor-suc-tbl td { padding: 6px 8px; font-size: 12.5px; }
+/* ==== Uniform table font size ==== */
+table th,table td,table td input,table td select,.floor-tbl td input[type=date],.wa-tbl th,.floor-tbl th,.floor-suc-tbl th,.floor-suc-tbl td,.wa-tbl td input{font-size:12.5px !important}
+table small,.mrs-q{font-size:11.5px !important}
+
+/* ==== Assessment tabs ==== */
+.tabbar{display:flex;align-items:center;gap:10px;margin:-28px -32px 22px;padding:12px 32px;border-bottom:1px solid var(--line);background:var(--paper-raised);flex-wrap:wrap}
+.tabbar .tb-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-right:6px}
+.tab-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:40px;background:var(--paper-raised);color:var(--ink-soft);font-size:12.5px;font-weight:600;cursor:pointer;user-select:none;transition:var(--transition)}
+.tab-pill:hover{border-color:var(--ink-soft)}
+.tab-pill.active{background:var(--ink);color:var(--paper-raised);border-color:var(--ink)}
+.tab-x{font-size:14px;line-height:1;opacity:.7;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+.tab-x:hover{opacity:1}
+.tab-add{width:30px;height:30px;border-radius:50%;border:1px dashed var(--ink-soft);background:transparent;color:var(--ink-soft);cursor:pointer;font-size:17px;line-height:1;padding:0}
+.tab-add:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:760px){.tabbar{margin:-16px -14px 16px;padding:10px 14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="tabbar" id="tabbar"></div>
   <header class="masthead">
-    <div>
-      <div class="eyebrow">SUC Assessment</div>
-      <h1>Part III: Presumptive AGR & Floor SUC Calculation</h1>
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <div class="eyebrow">SUC Assessment</div>
+        <h1>Part III: Presumptive AGR &amp; Floor SUC Calculation</h1>
+        <div class="subtitle">Payment, interest on principal &amp; penalty</div>
+      </div>
     </div>
     <div class="mh-r">
-      <button class="ghost" id="printTop">Print / save PDF</button>
+      <div class="btn-group">
+        <button class="btn-group-item" id="btnImport">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Import .suc
+        </button>
+        <div class="btn-divider"></div>
+        <button class="btn-group-item" id="btnExport">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Export .suc
+        </button>
+      </div>
+      <button class="btn-primary" id="printTop">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Create PDF
+      </button>
+      <button class="btn-action" id="btnExcel">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+        Excel
+      </button>
+      <button class="btn-action" id="resetBtnTop">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Reset tab
+      </button>
       <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
         <button type="button" data-t="light">Light</button>
         <button type="button" data-t="dark">Dark</button>
@@ -138,8 +279,16 @@ td.ra{white-space:nowrap;text-align:center;}
               <input type="text" id="fy" placeholder="e.g. 2021-2022">
             </div>
             <div class="field">
-              <label for="tech">Technology</label>
-              <input type="text" id="tech" placeholder="Enter technology">
+              <label for="assessmentMode">Mode of Assessment</label>
+              <select id="assessmentMode">
+                <option value="As per CCA, Kerala">As per CCA, Kerala</option>
+                <option value="As per Licensee">As per Licensee</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field" id="otherModeWrap" hidden>
+              <label for="assessmentModeOther">Specify Mode</label>
+              <input type="text" id="assessmentModeOther" placeholder="Enter custom mode">
             </div>
             <div class="field">
               <label for="assessmentDate">Date of Assessment</label>
@@ -147,13 +296,28 @@ td.ra{white-space:nowrap;text-align:center;}
             </div>
           </div>
         </div>
+
         <div class="panel">
-          <h2>Actions</h2>
+          <h2>Applicability</h2>
           <div class="pb">
-            <div class="btns">
-              <button class="primary" id="printBtn">Print / save PDF</button>
-              <button class="ghost warn" id="resetBtn">Reset this tab</button>
+            <label class="chk" for="agrApplicable">
+              <input type="checkbox" id="agrApplicable">
+              <span>Presumptive AGR Applicable</span>
+            </label>
+            <div class="sub-chk" id="agrSubWrap" hidden>
+              <label class="chk" for="enterAgr">
+                <input type="checkbox" id="enterAgr" checked>
+                <span>Enter Presumptive AGR</span>
+              </label>
+              <label class="chk" for="calcAgr">
+                <input type="checkbox" id="calcAgr" checked>
+                <span>Calculation of Presumptive AGR</span>
+              </label>
             </div>
+            <label class="chk" for="floorApplicable">
+              <input type="checkbox" id="floorApplicable">
+              <span>Floor SUC Applicable?</span>
+            </label>
           </div>
         </div>
       </div>
@@ -161,72 +325,189 @@ td.ra{white-space:nowrap;text-align:center;}
 
     <div id="outCol">
       <div class="stack">
-        <section class="panel">
+
+        <section class="panel" id="emptyHint">
+          <h2>Getting started</h2>
+          <p class="hint">Nothing is selected yet. Tick <b>Presumptive AGR Applicable</b> and/or
+            <b>Floor SUC Applicable?</b> in the sidebar to activate the corresponding sections.</p>
+        </section>
+
+        <section class="panel" id="sectionA" hidden>
           <h2>A. Presumptive AGR Calculation</h2>
-          <h3 style="font-size:14px; font-weight:600; margin:16px 0 8px;">Table 3.1 : Spectrum Bid Amount Details.</h3>
+
+          <div id="blk31">
+            <h3 class="sub-h"><span class="tno" id="tnoA1">Table 3.1</span> : Spectrum Bid Amount Details.</h3>
+            <div class="tbl-wrap">
+              <table id="table31">
+                <colgroup>
+                  <col style="width: 15%;">
+                  <col style="width: 20%;">
+                  <col style="width: 30%;">
+                  <col style="width: 25%;">
+                  <col style="width: 10%;">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Year of Auction</th>
+                    <th>Spect. Technology</th>
+                    <th>Date <br><small style="font-weight:400; font-size:11px; display:inline-block; margin-top:2px;">(LoI or Effective Date Whichever is Later)</small></th>
+                    <th class="r">Bid Amount</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="t1Body"></tbody>
+                <tfoot>
+                  <tr class="total">
+                    <td colspan="3" style="text-align:right; padding-right:12px;">Total</td>
+                    <td class="num" id="t1Total">0</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div id="blk32" style="margin-top:22px;">
+            <h3 class="sub-h"><span class="tno" id="tnoA2">Table 3.2</span> : Calculation of Presumptive AGR</h3>
+            <div class="tbl-wrap">
+              <table id="table32">
+                <colgroup>
+                  <col style="width: 10%;">
+                  <col style="width: 15%;">
+                  <col style="width: 15%;">
+                  <col style="width: 15%;">
+                  <col style="width: 15%;">
+                  <col style="width: 15%;">
+                  <col style="width: 15%;">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Quarter</th>
+                    <th></th>
+                    <th></th>
+                    <th class="r">Total Bid Amount<br>(A)</th>
+                    <th class="r">5% of Bid Amount<br>(B)</th>
+                    <th class="r">Presumptive AGR for<br>Period (C=B/4)</th>
+                    <th class="r">Presumptive AGR for<br>Quarter</th>
+                  </tr>
+                </thead>
+                <tbody id="t2Body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="sectionB" hidden>
+          <h2>B. Floor Amount Calculation</h2>
+          <div id="floorTables"></div>
+          
+          <!-- Global Questions & Notes -->
+          <div class="global-qa">
+            <h3>Notes</h3>
+            <div class="floor-questions" id="globalQuestions"></div>
+            <button class="add-q-btn" data-act="addquestion-global">+ Add Question</button>
+            <div class="floor-notes" style="margin-top:12px;">
+              <label for="globalNotes">Notes</label>
+              <textarea id="globalNotes" rows="2" placeholder="Enter notes..."></textarea>
+            </div>
+          </div>
+
+          <!-- Weighted Average Table -->
+          <h3 class="wa-head"><span class="tno" id="tnoWA">Table 3.x</span> : Determination of Weighted Average Rate for Floor Amount Calculation (excluding spectrum held in 2300 Mhz and 2500 Mhz prior to 2016 auction)</h3>
+          
+          <div id="waMinRateControl" style="display:flex; align-items:center; gap:20px; margin:15px 0 10px; flex-wrap:wrap; padding:0 10px;">
+            <label class="chk" for="waMinSucApplicable" style="padding:0; margin:0;">
+              <input type="checkbox" id="waMinSucApplicable">
+              <span style="font-weight:600;">Whether minimum SUC Rate Applicable?</span>
+            </label>
+            <div id="waMinSucWrap" hidden style="display:flex; align-items:center; gap:8px;">
+              <label for="waMinSucRate" style="margin:0; font-size:12px; font-weight:500;">Minimum SUC Rate:</label>
+              <div class="input-group" style="width:100px; padding-left:0;">
+                <input type="text" id="waMinSucRate" style="padding:6px; text-align:right; border:none; width:100%; background:transparent;" placeholder="0.00">
+                <span style="padding-right:8px;">%</span>
+              </div>
+            </div>
+          </div>
+
           <div class="tbl-wrap">
-            <table id="table31">
+            <table class="wa-tbl">
               <colgroup>
-                <col style="width: 15%;">
-                <col style="width: 20%;">
-                <col style="width: 30%;">
+                <col style="width: 6%;">
+                <col style="width: 22%;">
+                <col style="width: 22%;">
                 <col style="width: 25%;">
-                <col style="width: 10%;">
+                <col style="width: 25%;">
               </colgroup>
               <thead>
                 <tr>
-                  <th>Year of Auction</th>
-                  <th>Spect. Technology</th>
-                  <th>Date <br><small style="font-weight:400; font-size:11px; display:inline-block; margin-top:2px;">(LoI or Effective Date Whichever is Later)</small></th>
-                  <th class="r">Bid Amount</th>
-                  <th></th>
+                  <th>Sl No</th>
+                  <th>Frequency Band<br>(in MHz)</th>
+                  <th>Quantum of Spectrum<br>(in MHz)</th>
+                  <th>Quantum of Spectrum from<br>16.08.2016 (in MHz)</th>
+                  <th>SUC Rate Applicable</th>
                 </tr>
               </thead>
-              <tbody id="t1Body">
-                <!-- Rows populated by JS -->
+              <tbody id="waBody">
+                <!-- Auto-fetched rows -->
               </tbody>
               <tfoot>
                 <tr class="total">
-                  <td colspan="3" style="text-align:right; padding-right:12px;">Total</td>
-                  <td class="num" id="t1Total">0</td>
-                  <td></td>
+                  <td colspan="3" style="text-align:right; padding-right:12px;">Weighted Average Rate</td>
+                  <td id="waAvgQuantumCell" style="text-align:right; font-family:var(--font-mono); font-weight:700;">0</td>
+                  <td id="waAvgRateCell" style="text-align:right; font-family:var(--font-mono); font-weight:700;">0%</td>
                 </tr>
               </tfoot>
             </table>
           </div>
-          <button class="add-row-btn" id="addRow31">+ Add Row</button>
-        </section>
 
-        <section class="panel">
-          <h3 style="font-size:14px; font-weight:600; margin:0 0 8px;">Table 3.2 : Calculation of Presumptive AGR</h3>
+          <!-- Notes Section -->
+          <div style="margin-top:15px; padding:10px 12px; border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--paper);">
+            <label for="waNotes" style="font-weight:600; margin-bottom:6px; display:block;">Notes (Weighted Average Table)</label>
+            <textarea id="waNotes" rows="2" placeholder="Enter notes..."></textarea>
+          </div>
+
+          <!-- Floor SUC Calculation Table -->
+          <h3 class="wa-head" style="margin-top:30px;"><span class="tno" id="tnoSUC">Table 3.x</span> : Calculation of Floor SUC</h3>
           <div class="tbl-wrap">
-            <table id="table32">
+            <table class="wa-tbl floor-suc-tbl">
               <colgroup>
                 <col style="width: 10%;">
-                <col style="width: 15%;">
-                <col style="width: 15%;">
-                <col style="width: 15%;">
-                <col style="width: 15%;">
-                <col style="width: 15%;">
-                <col style="width: 15%;">
+                <col style="width: 60%;">
+                <col style="width: 30%;">
               </colgroup>
               <thead>
                 <tr>
-                  <th>Quarter</th>
-                  <th></th>
-                  <th></th>
-                  <th class="r">Total Bid Amount<br>(A)</th>
-                  <th class="r">5% of Bid Amount<br>(B)</th>
-                  <th class="r">Presumptive AGR for<br>Period (C=B/4)</th>
-                  <th class="r">Presumptive AGR for<br>Quarter</th>
+                  <th>Sl No</th>
+                  <th>Description</th>
+                  <th>Value</th>
                 </tr>
               </thead>
-              <tbody id="t2Body">
-                <!-- Rows populated by JS -->
+              <tbody id="floorSucBody">
+                <!-- JS populated -->
               </tbody>
             </table>
           </div>
+          <div class="suc-tbl-hint">Tip: right-click on the AGR rows (first and third group) to add or delete rows.</div>
         </section>
+
+        <section class="panel" id="sectionC">
+          <h2>C. Calculation of Minimum Revenue Share Due</h2>
+          <h3 class="wa-head" style="margin-top:0;"><span class="tno" id="tnoMRS">Table 3.x</span> : Calculation of Minimum Revenue Share Due</h3>
+          <div class="tbl-wrap">
+            <table class="wa-tbl mrs-tbl">
+              <colgroup>
+                <col style="width: 6%;">
+                <col style="width: 30%;">
+                <col style="width: 16%;"><col style="width: 16%;"><col style="width: 16%;"><col style="width: 16%;">
+              </colgroup>
+              <thead id="mrsHead"></thead>
+              <tbody id="mrsBody"></tbody>
+            </table>
+          </div>
+          <div class="suc-tbl-hint">Presumptive AGR is taken from Section A and Floor SUC from Section B when those sections are active; otherwise they are treated as 0 and the SUC rate (row 5) is entered manually.</div>
+        </section>
+
+
       </div>
     </div>
   </div>
@@ -249,18 +530,16 @@ td.ra{white-space:nowrap;text-align:center;}
   // --- Data Model ---
   let data31 = [];
 
-  // --- Helper Functions ---
+  // --- Helpers ---
   function parseDate(str) {
     if (!str) return null;
     if (str instanceof Date) return str;
     const parts = str.split('-');
     if (parts.length === 3) {
-      // Assuming input is DD-MM-YYYY
       return new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
     }
     return null;
   }
-  
   function formatDate(date) {
     if (!date) return '';
     const d = date.getDate().toString().padStart(2, '0');
@@ -268,35 +547,80 @@ td.ra{white-space:nowrap;text-align:center;}
     const y = date.getFullYear();
     return `${d}-${m}-${y}`;
   }
-
-  function addDays(date, days) {
-    const d = new Date(date);
-    d.setDate(d.getDate() + days);
-    return d;
-  }
-
-  function subDays(date, days) {
-    return addDays(date, -days);
-  }
-
-  function diffDays(date1, date2) {
-    return Math.round((date2 - date1) / (1000 * 60 * 60 * 24));
-  }
-
+  function addDays(date, days) { const d = new Date(date); d.setDate(d.getDate() + days); return d; }
+  function subDays(date, days) { return addDays(date, -days); }
+  function diffDays(date1, date2) { return Math.round((date2 - date1) / (1000 * 60 * 60 * 24)); }
   function formatINR(num) {
     if (num === undefined || num === null || isNaN(num)) return '0';
     return new Intl.NumberFormat('en-IN').format(Math.round(num));
   }
+  function formatINRUp(num) {
+    if (num === undefined || num === null || isNaN(num)) return '0';
+    return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.ceil(Math.round(num * 100) / 100));
+  }
+  function esc(s){
+    return String(s===undefined||s===null?'':s)
+      .replace(/&/g,'&amp;').replace(/"/g,'&quot;')
+      .replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function fmtDMY(iso){
+    if(!iso) return '—';
+    const p = String(iso).split('-');
+    if(p.length!==3) return iso;
+    return p[2]+'-'+p[1]+'-'+p[0];
+  }
 
-  // --- Table 3.1 Logic ---
+  // --- Applicability toggles & Mode of Assessment ---
+  const agrApplicableEl = document.getElementById('agrApplicable');
+  const enterAgrEl      = document.getElementById('enterAgr');
+  const calcAgrEl       = document.getElementById('calcAgr');
+  const floorApplicableEl = document.getElementById('floorApplicable');
+  const agrSubWrap      = document.getElementById('agrSubWrap');
+  const sectionAEl      = document.getElementById('sectionA');
+  const sectionBEl      = document.getElementById('sectionB');
+  const blk31El         = document.getElementById('blk31');
+  const blk32El         = document.getElementById('blk32');
+  const emptyHintEl     = document.getElementById('emptyHint');
+  
+  const assessmentModeEl = document.getElementById('assessmentMode');
+  const otherModeWrap = document.getElementById('otherModeWrap');
+  const assessmentModeOtherEl = document.getElementById('assessmentModeOther');
+
+  assessmentModeEl.addEventListener('change', () => {
+    otherModeWrap.hidden = assessmentModeEl.value !== 'Other';
+  });
+
+  function renumberTables(){
+    let n = 0;
+    document.querySelectorAll('.tno').forEach(function(el){
+      const hidden = !!el.closest('[hidden]');
+      el.textContent = 'Table 3.' + (hidden ? n + 1 : ++n);
+    });
+  }
+
+  function applyApplicability(){
+    const agrOn = agrApplicableEl.checked;
+    const floorOn = floorApplicableEl.checked;
+    agrSubWrap.hidden = !agrOn;
+    sectionAEl.hidden = !agrOn;
+    blk31El.hidden = !enterAgrEl.checked;
+    blk32El.hidden = !calcAgrEl.checked;
+    sectionBEl.hidden = !floorOn;
+    emptyHintEl.hidden = agrOn || floorOn;
+    renumberTables();
+    if (typeof renderMRS === 'function') { try { renderMRS(); } catch(e) {} }
+  }
+  [agrApplicableEl, enterAgrEl, calcAgrEl, floorApplicableEl].forEach(function(el){
+    el.addEventListener('change', applyApplicability);
+  });
+
+  // --- Table 3.1 ---
   const t1Body = document.getElementById('t1Body');
   const t1Total = document.getElementById('t1Total');
 
   function renderTable31() {
     t1Body.innerHTML = '';
-    if (data31.length === 0) {
-      data31.push({ year: '', tech: '', date: '', amount: 0 });
-    }
+    if (data31.length === 0) data31.push({ year:'', tech:'', date:'', amount:0 });
     data31.forEach((row, i) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
@@ -318,19 +642,13 @@ td.ra{white-space:nowrap;text-align:center;}
   t1Body.addEventListener('input', (e) => {
     const input = e.target;
     if (!input.matches('input')) return;
-    const i = +input.dataset.i;
-    const f = input.dataset.f;
+    const i = +input.dataset.i; const f = input.dataset.f;
     if (f === 'amount') {
-      let val = input.value.replace(/,/g, '');
-      let num = parseFloat(val);
-      if (isNaN(num)) num = 0;
-      data31[i].amount = num;
-    } else {
-      data31[i][f] = input.value;
-    }
+      let num = parseFloat(input.value.replace(/,/g, ''));
+      data31[i].amount = isNaN(num) ? 0 : num;
+    } else { data31[i][f] = input.value; }
     updateAll();
   });
-
   t1Body.addEventListener('focusout', (e) => {
     const input = e.target;
     if (input.matches('input') && input.dataset.f === 'amount') {
@@ -338,7 +656,6 @@ td.ra{white-space:nowrap;text-align:center;}
       input.value = data31[i].amount ? formatINR(data31[i].amount) : '';
     }
   });
-
   t1Body.addEventListener('focusin', (e) => {
     const input = e.target;
     if (input.matches('input') && input.dataset.f === 'amount') {
@@ -346,120 +663,83 @@ td.ra{white-space:nowrap;text-align:center;}
       input.value = data31[i].amount ? data31[i].amount : '';
     }
   });
-
   t1Body.addEventListener('click', (e) => {
     const addBtn = e.target.closest('[data-add]');
     if (addBtn) {
       const i = +addBtn.dataset.add;
-      data31.splice(i + 1, 0, { year: '', tech: '', date: '', amount: 0 });
-      renderTable31();
-      updateAll();
-      return;
+      data31.splice(i + 1, 0, { year:'', tech:'', date:'', amount:0 });
+      renderTable31(); updateAll(); return;
     }
     const delBtn = e.target.closest('[data-del]');
     if (delBtn) {
       const i = +delBtn.dataset.del;
       data31.splice(i, 1);
-      if (data31.length === 0) data31.push({ year: '', tech: '', date: '', amount: 0 });
-      renderTable31();
-      updateAll();
+      if (data31.length === 0) data31.push({ year:'', tech:'', date:'', amount:0 });
+      renderTable31(); updateAll();
     }
   });
 
-  document.getElementById('addRow31').addEventListener('click', () => {
-    data31.push({ year: '', tech: '', date: '', amount: 0 });
-    renderTable31();
-    updateAll();
-  });
-
-  // --- Table 3.2 Logic ---
+  // --- Table 3.2 ---
   function getQuarterSegments(start, end, bids) {
     const changes = [start];
     bids.forEach(b => {
       if (b.date && b.amount > 0) {
         const d = parseDate(b.date);
-        if (d && d > start && d <= end) {
-          changes.push(d);
-        }
+        if (d && d > start && d <= end) changes.push(d);
       }
     });
     changes.push(addDays(end, 1));
-    
     const uniqueChanges = [...new Set(changes.map(d => d.getTime()))].sort((a, b) => a - b).map(t => new Date(t));
-    
     let segments = [];
     let totalDays = diffDays(start, end) + 1;
-    
     for (let i = 0; i < uniqueChanges.length - 1; i++) {
       const segStart = uniqueChanges[i];
       const segEnd = subDays(uniqueChanges[i + 1], 1);
       const days = diffDays(segStart, segEnd) + 1;
       if (days <= 0) continue;
-      
       let totalBid = 0;
       bids.forEach(b => {
         if (b.date && b.amount > 0) {
           const d = parseDate(b.date);
-          if (d && d <= segStart) {
-            totalBid += b.amount;
-          }
+          if (d && d <= segStart) totalBid += b.amount;
         }
       });
-      
-      const B = totalBid * 0.05;
-      const C = B / 4;
-      
+      const B = totalBid * 0.05, C = B / 4;
       segments.push({ start: segStart, end: segEnd, days, A: totalBid, B, C });
     }
-    
     let weightedSum = 0;
-    segments.forEach(seg => {
-      weightedSum += seg.C * seg.days;
-    });
-    const quarterAvg = weightedSum / totalDays;
-    
-    return { segments, quarterAvg };
+    segments.forEach(seg => { weightedSum += seg.C * seg.days; });
+    return { segments, quarterAvg: weightedSum / totalDays };
   }
 
   function updateTable32() {
-    const fyInput = document.getElementById('fy');
-    const fy = fyInput.value;
+    const fy = document.getElementById('fy').value;
     const match = fy.match(/(\d{4})/);
-    
     const t2Body = document.getElementById('t2Body');
-    
     if (!match) {
       t2Body.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--ink-soft);">Enter a valid Financial Year (e.g., 2021-2022) to calculate.</td></tr>`;
       return;
     }
-    
     const startYear = parseInt(match[1]);
-    
     const quarters = [
       { name: 'Q1', start: new Date(startYear, 3, 1), end: new Date(startYear, 5, 30) },
       { name: 'Q2', start: new Date(startYear, 6, 1), end: new Date(startYear, 8, 30) },
       { name: 'Q3', start: new Date(startYear, 9, 1), end: new Date(startYear, 11, 31) },
       { name: 'Q4', start: new Date(startYear + 1, 0, 1), end: new Date(startYear + 1, 2, 31) }
     ];
-
     let html = '';
     quarters.forEach(q => {
       const { segments, quarterAvg } = getQuarterSegments(q.start, q.end, data31);
       const rowspan = segments.length;
-      
       segments.forEach((seg, idx) => {
         html += '<tr>';
-        if (idx === 0) {
-          html += `<td rowspan="${rowspan}" style="vertical-align:middle; text-align:center;">${q.name}</td>`;
-        }
+        if (idx === 0) html += `<td rowspan="${rowspan}" style="vertical-align:middle; text-align:center;">${q.name}</td>`;
         html += `<td>${formatDate(seg.start)}</td>`;
         html += `<td>${formatDate(seg.end)}</td>`;
-        html += `<td class="num">₹ ${formatINR(seg.A)}</td>`;
-        html += `<td class="num">₹ ${formatINR(seg.B)}</td>`;
-        html += `<td class="num">₹ ${formatINR(seg.C)}</td>`;
-        if (idx === 0) {
-          html += `<td rowspan="${rowspan}" class="num" style="vertical-align:middle; font-weight:600;">₹ ${formatINR(quarterAvg)}</td>`;
-        }
+        html += `<td class="num">₹ ${formatINRUp(seg.A)}</td>`;
+        html += `<td class="num">₹ ${formatINRUp(seg.B)}</td>`;
+        html += `<td class="num">₹ ${formatINRUp(seg.C)}</td>`;
+        if (idx === 0) html += `<td rowspan="${rowspan}" class="num" style="vertical-align:middle; font-weight:600;">₹ ${formatINRUp(quarterAvg)}</td>`;
         html += '</tr>';
       });
     });
@@ -468,95 +748,1159 @@ td.ra{white-space:nowrap;text-align:center;}
 
   function updateTotal() {
     let total = data31.reduce((sum, r) => sum + r.amount, 0);
-    t1Total.textContent = '₹ ' + formatINR(total);
+    t1Total.textContent = '₹ ' + formatINRUp(total);
+  }
+  function updateAll() { updateTotal(); updateTable32(); if (typeof renderMRS === 'function') { try { renderMRS(); } catch(e) {} } }
+
+  // ==========================================================
+  // SECTION B : FLOOR AMOUNT CALCULATION
+  // ==========================================================
+  const TECH_OPTS = ['GSM', '3G', 'BWA', 'Other'];
+
+  function makeFloorRow(){
+    return { band:'', tech:'GSM', year:'', quantum:'', shared:'No', eff:'', exp:'' };
   }
 
-  function updateAll() {
-    updateTotal();
-    updateTable32();
+  // Default Q&A for global section
+  let globalQuestions = [
+    { text: 'Whether WAR of 2016-17 excludes spectrums auctioned in 2300 MHz and 2500 MHz prior to 2016?', answer: 'No' },
+    { text: 'Whether Cumulative AGR Applicable?', answer: 'No' }
+  ];
+  let globalNotes = '';
+
+  // Weighted average data state (keyed by ti_ri)
+  let waData = {};
+  let waMinSucApplicable = false;
+  let waMinSucRate = '';
+  let waNotes = '';
+
+  function makeFloorTable(){
+    return {
+      rows: [ makeFloorRow() ],
+      customLabel: 'XXXXXXXXX'
+    };
   }
 
-  // --- Initialize ---
-  document.getElementById('fy').addEventListener('input', updateAll);
-  
-  // Reset
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    if (!confirm('Clear all entries?')) return;
-    data31 = [{ year: '', tech: '', date: '', amount: 0 }];
-    document.getElementById('licensee').value = '';
-    document.getElementById('fy').value = '';
-    document.getElementById('tech').value = '';
-    document.getElementById('assessmentDate').value = '';
-    renderTable31();
-    updateAll();
+  let floorTables = [ makeFloorTable() ];
+  const floorWrap = document.getElementById('floorTables');
+
+  const FLOOR_COLS = [
+    { key:'band',    label:'Frequency Band' },
+    { key:'tech',    label:'Technology' },
+    { key:'year',    label:'Admin Allotment/<br>Auction Year' },
+    { key:'quantum', label:'Quantum of Spectrum' },
+    { key:'shared',  label:'Is Shared' },
+    { key:'eff',     label:'Spectrum Effective Date' },
+    { key:'exp',     label:'Spectrum Expiry Date' }
+  ];
+
+  function renderGlobalQA() {
+    const qWrap = document.getElementById('globalQuestions');
+    let h = '';
+    globalQuestions.forEach(function(q, qi){
+      const rname = 'gq_' + qi;
+      h += '<div class="q-row">'
+        +   '<input type="text" class="q-input" data-q="' + qi + '" data-meta="qtext"'
+        +     ' value="' + esc(q.text) + '" placeholder="Enter question text...">'
+        +   '<label class="q-opt"><input type="radio" name="' + rname + '" value="Yes"'
+        +     ' data-q="' + qi + '" data-meta="qanswer"'
+        +     (q.answer === 'Yes' ? ' checked' : '') + '> Yes</label>'
+        +   '<label class="q-opt"><input type="radio" name="' + rname + '" value="No"'
+        +     ' data-q="' + qi + '" data-meta="qanswer"'
+        +     (q.answer === 'No' ? ' checked' : '') + '> No</label>'
+        +   '<button class="rm-btn q-del" data-act="delquestion-global" data-q="' + qi + '"'
+        +     ' title="Remove this question">×</button>'
+        + '</div>';
+    });
+    qWrap.innerHTML = h;
+    document.getElementById('globalNotes').value = globalNotes;
+  }
+
+  document.getElementById('globalNotes').addEventListener('input', function(e){
+    globalNotes = e.target.value;
   });
 
-  // Print
-  function buildPrint() {
-    let h = '';
-    h += '<div class="ps-h"><b>SUC ASSESSMENT</b><h1>PART III: PRESUMPTIVE AGR & FLOOR SUC CALCULATION</h1></div>';
-    
-    const lic = document.getElementById('licensee').value || '—';
-    const fy = document.getElementById('fy').value || '—';
-    const tech = document.getElementById('tech').value || '—';
-    const date = document.getElementById('assessmentDate').value || '—';
-    
-    h += `<div class="ps-box"><h3>Basic Details</h3>Licensee: <b>${lic}</b><br>Financial Year: <b>${fy}</b><br>Technology: <b>${tech}</b><br>Date of Assessment: <b>${date}</b></div>`;
-    
-    h += '<div class="ps-box"><h3>Table 3.1: Spectrum Bid Amount Details</h3>';
-    h += '<table><colgroup><col style="width:15%"><col style="width:20%"><col style="width:30%"><col style="width:35%"></colgroup>';
-    h += '<thead><tr><th>Year of Auction</th><th>Spect. Technology</th><th>Date</th><th class="r">Bid Amount</th></tr></thead><tbody>';
-    let total = 0;
-    data31.forEach(row => {
-      total += row.amount;
-      h += `<tr><td>${row.year || '—'}</td><td>${row.tech || '—'}</td><td>${row.date || '—'}</td><td class="r">₹ ${formatINR(row.amount)}</td></tr>`;
-    });
-    h += `<tr class="tt"><td colspan="3" class="r">Total</td><td class="r">₹ ${formatINR(total)}</td></tr>`;
-    h += '</tbody></table></div>';
-    
-    h += '<div class="ps-box"><h3>Table 3.2: Calculation of Presumptive AGR</h3>';
-    h += '<table><colgroup><col style="width:8%"><col style="width:14%"><col style="width:14%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup>';
-    h += '<thead><tr><th>Quarter</th><th></th><th></th><th class="r">Total Bid Amount (A)</th><th class="r">5% of Bid Amount (B)</th><th class="r">Presumptive AGR for Period (C=B/4)</th><th class="r">Presumptive AGR for Quarter</th></tr></thead><tbody>';
-    
-    const match = fy.match(/(\d{4})/);
-    if (match) {
-      const startYear = parseInt(match[1]);
-      const quarters = [
-        { name: 'Q1', start: new Date(startYear, 3, 1), end: new Date(startYear, 5, 30) },
-        { name: 'Q2', start: new Date(startYear, 6, 1), end: new Date(startYear, 8, 30) },
-        { name: 'Q3', start: new Date(startYear, 9, 1), end: new Date(startYear, 11, 31) },
-        { name: 'Q4', start: new Date(startYear + 1, 0, 1), end: new Date(startYear + 1, 2, 31) }
-      ];
-      
-      quarters.forEach(q => {
-        const { segments, quarterAvg } = getQuarterSegments(q.start, q.end, data31);
-        const rowspan = segments.length;
-        segments.forEach((seg, idx) => {
-          h += '<tr>';
-          if (idx === 0) h += `<td rowspan="${rowspan}" style="vertical-align:middle; font-weight:bold; text-align:center;">${q.name}</td>`;
-          h += `<td>${formatDate(seg.start)}</td>`;
-          h += `<td>${formatDate(seg.end)}</td>`;
-          h += `<td class="r">₹ ${formatINR(seg.A)}</td>`;
-          h += `<td class="r">₹ ${formatINR(seg.B)}</td>`;
-          h += `<td class="r">₹ ${formatINR(seg.C)}</td>`;
-          if (idx === 0) h += `<td rowspan="${rowspan}" class="r" style="vertical-align:middle; font-weight:bold;">₹ ${formatINR(quarterAvg)}</td>`;
-          h += '</tr>';
-        });
+  document.getElementById('globalQuestions').addEventListener('input', function(e){
+    const el = e.target;
+    if (el.dataset.meta === 'qtext') {
+      const qi = +el.dataset.q;
+      if (globalQuestions[qi]) globalQuestions[qi].text = el.value;
+    }
+  });
+
+  document.getElementById('globalQuestions').addEventListener('change', function(e){
+    const el = e.target;
+    if (el.dataset.meta === 'qanswer') {
+      const qi = +el.dataset.q;
+      if (globalQuestions[qi]) globalQuestions[qi].answer = el.value;
+    }
+  });
+
+  document.getElementById('waMinSucApplicable').addEventListener('change', function(e) {
+    waMinSucApplicable = e.target.checked;
+    document.getElementById('waMinSucWrap').hidden = !waMinSucApplicable;
+    updateWACalculations();
+  });
+
+  document.getElementById('waMinSucRate').addEventListener('input', function(e) {
+    waMinSucRate = e.target.value;
+    updateWACalculations();
+  });
+
+  document.getElementById('waMinSucRate').addEventListener('blur', function() {
+    let val = this.value.trim();
+    if (val) {
+      const num = parseFloat(val.replace(/[^0-9.]/g, ''));
+      if (!isNaN(num)) {
+        this.value = num.toFixed(2);
+      }
+    }
+  });
+
+  document.getElementById('waNotes').addEventListener('input', function(e) {
+    waNotes = e.target.value;
+  });
+
+  function renderFloorTables(){
+    if (floorTables.length === 0) {
+      floorWrap.innerHTML = '<div class="floor-empty">'
+        + '<p class="hint">No floor tables. Click the <b>+</b> button to add one.</p>'
+        + '<button class="round-add" data-act="addtable" title="Add table">+</button>'
+        + '</div>';
+      renderWeightedAverage();
+      return;
+    }
+
+    const atMax = floorTables.length >= 4;
+    let html = '';
+
+    floorTables.forEach(function(tbl, ti){
+      const t = ti;
+
+      html += '<div class="floor-block">';
+
+      html += '<div class="floor-head">'
+            +   '<div class="floor-title-group">'
+            +     '<h3><span class="tno">Table 3.x</span> : GSM Spectrum Details of FY 2016-17 (<span class="editable-label" data-t="' + t + '" title="Double-click to edit">' + esc(tbl.customLabel) + '</span>)</h3>'
+            +   '</div>'
+            +   '<div class="floor-actions">'
+            +     '<button class="round-add" data-act="addtable" title="Add another table"' + (atMax ? ' disabled' : '') + '>+</button>'
+            +     '<button class="rm-btn floor-del" data-act="deltable" data-t="' + t + '" title="Delete this table">×</button>'
+            +   '</div>'
+            + '</div>';
+
+      html += '<div class="tbl-wrap"><table class="floor-tbl"><colgroup>'
+            +   '<col style="width:5%"><col style="width:15%"><col style="width:12%">'
+            +   '<col style="width:11%"><col style="width:13%"><col style="width:8%">'
+            +   '<col style="width:12%"><col style="width:12%"><col style="width:12%">'
+            + '</colgroup><thead><tr>'
+            +   '<th>Sl No</th>';
+
+      FLOOR_COLS.forEach(function(c){ html += '<th>' + c.label + '</th>'; });
+      html += '<th></th></tr></thead><tbody>';
+
+      tbl.rows.forEach(function(r, ri){
+        const attrs = 'data-t="' + t + '" data-r="' + ri + '"';
+        const techOpts = TECH_OPTS.map(function(o){
+          return '<option value="' + o + '"' + (r.tech === o ? ' selected' : '') + '>' + o + '</option>';
+        }).join('');
+
+        html += '<tr>'
+              +   '<td class="sl">' + (ri + 1) + '</td>'
+              +   '<td><input type="text" ' + attrs + ' data-f="band" value="' + esc(r.band) + '" placeholder="e.g. 900 MHz"></td>'
+              +   '<td><select ' + attrs + ' data-f="tech">' + techOpts + '</select></td>'
+              +   '<td><input type="text" ' + attrs + ' data-f="year" value="' + esc(r.year) + '" placeholder="YYYY"></td>'
+              +   '<td><input type="text" ' + attrs + ' data-f="quantum" value="' + esc(r.quantum) + '" placeholder="e.g. 2 × 4.4 MHz"></td>'
+              +   '<td><select ' + attrs + ' data-f="shared">'
+              +     '<option value="No"'  + (r.shared === 'No'  ? ' selected' : '') + '>No</option>'
+              +     '<option value="Yes"' + (r.shared === 'Yes' ? ' selected' : '') + '>Yes</option>'
+              +   '</select></td>'
+              +   '<td><input type="date" ' + attrs + ' data-f="eff" value="' + esc(r.eff) + '"></td>'
+              +   '<td><input type="date" ' + attrs + ' data-f="exp" value="' + esc(r.exp) + '"></td>'
+              +   '<td class="ra">'
+              +     '<button class="rm-btn ad-btn" data-act="addrow" data-t="' + t + '" data-r="' + ri + '" title="Add row below">+</button>'
+              +     '<button class="rm-btn" data-act="delrow" data-t="' + t + '" data-r="' + ri + '" title="Delete row">×</button>'
+              +   '</td>'
+              + '</tr>';
       });
-    } else {
-      h += '<tr><td colspan="7">Invalid Financial Year.</td></tr>';
+
+      html += '</tbody></table></div>';
+
+      html += '</div>';
+    });
+
+    floorWrap.innerHTML = html;
+    renderWeightedAverage();
+  }
+
+  function renderWeightedAverage() {
+    const waBody = document.getElementById('waBody');
+    if (!waBody) return;
+
+    let html = '';
+    let sl = 1;
+    const waEntries = [];
+    
+    floorTables.forEach((tbl, ti) => {
+      tbl.rows.forEach((r, ri) => {
+        if (!r.band) return;
+        
+        // Filter out 2300 MHz and 2500 MHz prior to 2016
+        const bandLower = r.band.toLowerCase();
+        const yearNum = parseInt(r.year);
+        const isExcludedBand = bandLower.includes('2300') || bandLower.includes('2500');
+        if (isExcludedBand && !isNaN(yearNum) && yearNum < 2016) {
+          return; 
+        }
+        
+        const band = r.band;
+        const rowKey = `${ti}_${ri}`;
+        const saved = waData[rowKey] || {};
+        
+        const quantumVal = saved.quantum !== undefined ? saved.quantum : (r.quantum || '');
+        
+        const qNum = parseFloat(quantumVal.replace(/[^0-9.]/g, '')) || 0;
+        let q16Num = qNum;
+        const bandNum = parseFloat(band.replace(/[^0-9.]/g, ''));
+        if (!isNaN(bandNum) && bandNum > 0 && bandNum <= 2100) {
+            q16Num = qNum * 2;
+        }
+        const quantum16Val = q16Num > 0 ? q16Num.toString() : '';
+        
+        const rateVal = saved.rate || '';
+        
+        waEntries.push({ sortKey: isNaN(bandNum) ? Infinity : bandNum, seq: waEntries.length, html: `<tr>
+          <td class="sl">@@SL@@</td>
+          <td><input type="text" value="${esc(band)}" readonly style="background:var(--paper-raised); cursor:not-allowed;"></td>
+          <td><input type="text" value="${esc(quantumVal)}" data-wa-key="${rowKey}" data-wa-f="quantum"></td>
+          <td><input type="text" value="${esc(quantum16Val)}" readonly style="background:var(--paper-raised); cursor:not-allowed;"></td>
+          <td><input type="text" class="rate-input" value="${esc(rateVal)}" data-wa-key="${rowKey}" data-wa-f="rate" placeholder="e.g. 3%"></td>
+        </tr>` });
+      });
+    });
+
+    // Auto-sort by Frequency Band, lowest first (stable)
+    waEntries.sort((a, b) => (a.sortKey === b.sortKey) ? (a.seq - b.seq) : (a.sortKey < b.sortKey ? -1 : 1));
+    waEntries.forEach(en => { html += en.html.replace('@@SL@@', sl++); });
+
+    if (html === '') {
+      html = `<tr><td colspan="5" style="text-align:center; color:var(--ink-soft); padding:20px;">No eligible spectrum data available.</td></tr>`;
+    }
+    waBody.innerHTML = html;
+    
+    updateWACalculations();
+    renumberTables();
+  }
+
+  function updateWACalculations() {
+    let sumProduct = 0;
+    let sumQuantum16 = 0;
+    
+    const rows = document.querySelectorAll('#waBody tr');
+    rows.forEach(tr => {
+      const inputs = tr.querySelectorAll('input');
+      if (inputs.length === 4) {
+        const q16Str = inputs[2].value;
+        const rateStr = inputs[3].value;
+        
+        const q16 = parseFloat(q16Str.replace(/[^0-9.]/g, '')) || 0;
+        const rate = parseFloat(rateStr.replace(/[^0-9.]/g, '')) || 0;
+        
+        sumProduct += (q16 * rate);
+        sumQuantum16 += q16;
+      }
+    });
+
+    let waAvg = 0;
+    if (sumQuantum16 > 0) {
+      waAvg = sumProduct / sumQuantum16;
     }
     
+    const waAvgRounded = Math.ceil(Math.round(waAvg * 1e6) / 1e4) / 100;  // rounded up to 2 decimals
+    
+    document.getElementById('waAvgQuantumCell').textContent = formatINR(sumQuantum16);
+    document.getElementById('waAvgRateCell').textContent = waAvgRounded > 0 ? waAvgRounded.toFixed(2) + '%' : '0.00%';
+
+    // Render Floor SUC table
+    const minRate = parseFloat(waMinSucRate.replace(/[^0-9.]/g, '')) || 0;
+    currentFloorRate = waMinSucApplicable ? Math.max(waAvgRounded, minRate) : waAvgRounded;
+    renderFloorSuc();
+  }
+
+  // --- Floor SUC Calculation (rows a to g) ---
+  let floorSuc = { agr16: [''], agrFY: [''] };
+  let currentFloorRate = 0;
+  const licenseeEl = document.getElementById('licensee');
+  const fyEl = document.getElementById('fy');
+
+  function sucNum(v){ const n = parseFloat(String(v === undefined || v === null ? '' : v).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; }
+  function sucFmt(n){ return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(n); }
+  function sucFmt2(n){ return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.ceil(Math.round(n * 100) / 100)); }
+  function sucNames(){
+    return { lic: licenseeEl.value.trim() || '<Licensee Name>', fy: fyEl.value.trim() || '<Financial Year>' };
+  }
+  function sucDescs(){
+    const n = sucNames();
+    return {
+      a: 'AGR of ' + n.lic + ' (Excluding the revenue from wireline services) in FY 2015-16 (in Rs)',
+      b: 'Total AGR of FY 2015-16 for Floor SUC Calculation',
+      c: 'AGR of ' + n.lic + ' (Excluding the revenue from wireline services) in FY ' + n.fy + ' (in Rs)',
+      d: 'Total AGR of FY ' + n.fy + ' for Floor SUC Calculation',
+      e: 'Weighted Average Rate of Floor Amount SUC for FY ' + n.fy + ' after taking into consideration the spectrum acquired in the coming auction but excluding spectrum held in 2300 MHz/2500 MHz prior to 2016 Auction.',
+      f: 'Floor Amount of SUC for FY ' + n.fy,
+      g: 'Quarterly Floor amount of SUC for FY ' + n.fy + ' (only upto 30.09.2021)'
+    };
+  }
+  function sucLetters(){
+    const keys = ['agr16'];
+    if (floorSuc.agr16.length > 1) keys.push('tot16');
+    keys.push('agrFY');
+    if (floorSuc.agrFY.length > 1) keys.push('totFY');
+    keys.push('e', 'f', 'g');
+    const L = {};
+    keys.forEach(function(k, i){ L[k] = '(' + String.fromCharCode(97 + i) + ')'; });
+    return L;
+  }
+  function sucCalc(){
+    const t16 = floorSuc.agr16.reduce((a, v) => a + sucNum(v), 0);
+    const tFY = floorSuc.agrFY.reduce((a, v) => a + sucNum(v), 0);
+    const rate = currentFloorRate / 100;
+    // =ROUND(IF(T16 < TFY, (T16 + TFY) * rate, TFY * rate), 2)
+    const f = Math.round((t16 < tFY ? (t16 + tFY) * rate : tFY * rate) * 100) / 100;
+    const g = Math.round(f / 4 * 100) / 100;
+    return { t16, tFY, f, g };
+  }
+
+  function renderFloorSuc(){
+    const body = document.getElementById('floorSucBody');
+    if (!body) return;
+    const d = sucDescs();
+    let h = '';
+    const L = sucLetters();
+    const group = function(key, first, tot, firstDesc, totDesc){
+      floorSuc[key].forEach(function(v, i){
+        h += '<tr class="suc-agr-row" data-g="' + key + '" data-i="' + i + '" title="Right-click to add / delete a row">'
+          +  '<td class="sl" style="text-align:center;">' + (i === 0 ? first : '') + '</td>'
+          +  '<td>' + (i === 0 ? '' : '<span class="suc-sub">&#8627; </span>') + esc(firstDesc) + '</td>'
+          +  '<td><input type="text" class="suc-in" data-g="' + key + '" data-i="' + i + '" value="' + esc(v) + '" placeholder="0"></td>'
+          +  '</tr>';
+      });
+      if (floorSuc[key].length > 1) {
+        h += '<tr style="background:var(--paper);"><td class="sl" style="text-align:center;">' + tot + '</td>'
+          +  '<td><b>' + esc(totDesc) + '</b></td>'
+          +  '<td id="sucTot_' + key + '" style="text-align:right; font-family:var(--font-mono); font-weight:700; padding-right:15px;"></td></tr>';
+      }
+    };
+    group('agr16', L.agr16, L.tot16, d.a, d.b);
+    group('agrFY', L.agrFY, L.totFY, d.c, d.d);
+    h += '<tr><td class="sl" style="text-align:center;">' + L.e + '</td><td>' + esc(d.e) + '</td>'
+      +  '<td id="sucE" style="text-align:right; font-family:var(--font-mono); font-weight:600; padding-right:15px;"></td></tr>';
+    h += '<tr style="background:var(--brass-soft);"><td class="sl" style="text-align:center;">' + L.f + '</td><td><b>' + esc(d.f) + '</b></td>'
+      +  '<td id="sucF" style="text-align:right; font-family:var(--font-mono); font-weight:700; padding-right:15px;"></td></tr>';
+    h += '<tr><td class="sl" style="text-align:center;">' + L.g + '</td><td>' + esc(d.g) + '</td>'
+      +  '<td id="sucG" style="text-align:right; font-family:var(--font-mono); font-weight:600; padding-right:15px;"></td></tr>';
+    body.innerHTML = h;
+    refreshFloorSuc();
+  }
+
+  function refreshFloorSuc(){
+    const c = sucCalc();
+    const set = function(id, txt){ const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set('sucTot_agr16', '₹ ' + sucFmt2(c.t16));
+    set('sucTot_agrFY', '₹ ' + sucFmt2(c.tFY));
+    set('sucE', currentFloorRate.toFixed(2) + '%');
+    set('sucF', '₹ ' + sucFmt2(c.f));
+    set('sucG', '₹ ' + sucFmt2(c.g));
+    refreshMRS();
+  }
+
+  // --- Calculation of Minimum Revenue Share Due ---
+  let mrsAgr = ['', '', '', ''];
+  let mrsRate = ['', '', '', ''];
+  function dmyDot(d){ return String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear(); }
+
+  function mrsCalc(){
+    const m = fyEl.value.match(/(\d{4})/);
+    const sy = m ? parseInt(m[1]) : null;
+    const defs = sy === null ? [] : [
+      [new Date(sy,3,1),   new Date(sy,5,30)],
+      [new Date(sy,6,1),   new Date(sy,8,30)],
+      [new Date(sy,9,1),   new Date(sy,11,31)],
+      [new Date(sy+1,0,1), new Date(sy+1,2,31)]
+    ];
+    const quarters = [0,1,2,3].map(function(i){
+      const d = defs[i];
+      return { name: 'Q' + (i+1), start: d ? d[0] : null, end: d ? d[1] : null, from: d ? dmyDot(d[0]) : '—', to: d ? dmyDot(d[1]) : '—' };
+    });
+    const rate = currentFloorRate / 100;
+    const cutoff = new Date(2021, 8, 30);
+    const g = sucCalc().g;
+    const r1 = mrsAgr.map(sucNum);
+    const r2 = quarters.map(function(q){
+      if (!q.start || !agrApplicableEl.checked) return 0;
+      const v = getQuarterSegments(q.start, q.end, data31).quarterAvg;
+      return isNaN(v) ? 0 : v;
+    });
+    const cum = function(arr){ const o = []; arr.forEach(function(v, i){ o.push(v + (i ? o[i-1] : 0)); }); return o; };
+    const r3 = cum(r2);                       // Cumulative Presumptive AGR
+    const r4 = cum(r1);                       // Cumulative Actual AGR
+    const bOn = floorApplicableEl.checked;
+    const r5 = bOn ? [rate, rate, rate, rate] : mrsRate.map(function(v){ return sucNum(v) / 100; });  // Weighted Avg SUC Rate Applicable
+    const r6 = r3.map(function(_, i){         // AGR for SUC Calculation
+      const cur = Math.max(r3[i], r4[i]);
+      return i === 0 ? cur : cur - Math.max(r3[i-1], r4[i-1]);
+    });
+    const r7 = r6.map(function(v, i){ return v * r5[i]; });          // Applicable SUC
+    const r8 = cum(r7);                                              // Cumulative SUC Payable
+    const r9 = quarters.map(function(q){ return (bOn && q.start && q.start <= cutoff) ? g : 0; }); // Floor SUC
+    const r10 = cum(r9);                                             // Cumulative Floor Amount
+    const r11 = r8.map(function(v, i){ return Math.max(v, r10[i]); }); // Cumulative Payable for purpose of SUC
+    const r12 = r11.map(function(v, i){                              // Actual SUC Due
+      return i === 0 ? Math.max(r11[0], r9[0]) : Math.max(r10[i], r8[i]) - Math.max(r10[i-1], r8[i-1]);
+    });
+    return { quarters: quarters, rows: [
+      { sl: 1,  label: 'SUC AGR as calculated based on Finalised AGR', vals: r1, manual: 'agr' },
+      { sl: 2,  label: 'Presumptive AGR', vals: r2 },
+      { sl: 3,  label: 'Cumulative Presumptive AGR', vals: r3 },
+      { sl: 4,  label: 'Cumulative Actual AGR', vals: r4 },
+      { sl: 5,  label: 'Weighted Avg SUC Rate Applicable', vals: r5, pct: true, manual: bOn ? null : 'rate' },
+      { sl: 6,  label: 'AGR for SUC Calculation', vals: r6 },
+      { sl: 7,  label: 'Applicable SUC', vals: r7, bold: true },
+      { sl: 8,  label: 'Cumulative SUC Payable', vals: r8 },
+      { sl: 9,  label: 'Floor SUC', vals: r9, bold: true },
+      { sl: 10, label: 'Cumulative Floor Amount', vals: r10 },
+      { sl: 11, label: 'Cumulative Payable for purpose of SUC', vals: r11 },
+      { sl: 12, label: 'Actual SUC Due', vals: r12, bold: true, hl: true }
+    ] };
+  }
+  function mrsFmt(row, v){ return row.pct ? (v * 100).toFixed(2) + '%' : '₹ ' + (row.manual ? sucFmt(v) : sucFmt2(v)); }
+
+  function renderMRS(){
+    const head = document.getElementById('mrsHead'), body = document.getElementById('mrsBody');
+    if (!head || !body) return;
+    const c = mrsCalc();
+    let h = '<tr><th rowspan="1">Sl No</th><th>Description</th>';
+    c.quarters.forEach(function(q){
+      h += '<th>' + q.name + '<br><span class="mrs-q">From: ' + q.from + '<br>To: ' + q.to + '</span></th>';
+    });
+    head.innerHTML = h + '</tr>';
+    let b = '';
+    c.rows.forEach(function(r, ri){
+      b += '<tr' + (r.hl ? ' style="background:var(--brass-soft);"' : '') + '>'
+        +  '<td class="sl" style="text-align:center;">' + r.sl + '</td>'
+        +  '<td' + (r.bold ? ' style="font-weight:700;"' : '') + '>' + esc(r.label) + '</td>';
+      r.vals.forEach(function(v, qi){
+        if (r.manual) b += '<td><input type="text" class="mrs-in" data-k="' + r.manual + '" data-q="' + qi + '" value="' + esc((r.manual === 'agr' ? mrsAgr : mrsRate)[qi]) + '" placeholder="' + (r.manual === 'agr' ? 'Manual entry' : '0.00%') + '"></td>';
+        else b += '<td class="num" data-r="' + ri + '" data-q="' + qi + '"' + (r.bold ? ' style="font-weight:700;"' : '') + '>' + mrsFmt(r, v) + '</td>';
+      });
+      b += '</tr>';
+    });
+    body.innerHTML = b;
+  }
+  function refreshMRS(){
+    const body = document.getElementById('mrsBody');
+    if (!body || !body.children.length) { renderMRS(); return; }
+    const c = mrsCalc();
+    body.querySelectorAll('td.num').forEach(function(td){
+      const r = c.rows[+td.dataset.r];
+      td.textContent = mrsFmt(r, r.vals[+td.dataset.q]);
+    });
+  }
+  (function(){
+    const body = document.getElementById('mrsBody');
+    const arrOf = function(el){ return el.dataset.k === 'rate' ? mrsRate : mrsAgr; };
+    body.addEventListener('input', function(e){
+      const el = e.target;
+      if (!el.classList.contains('mrs-in')) return;
+      arrOf(el)[+el.dataset.q] = el.value; refreshMRS();
+    });
+    body.addEventListener('focusin', function(e){
+      const el = e.target;
+      if (!el.classList.contains('mrs-in')) return;
+      el.value = el.value.replace(/[,%]/g, ''); arrOf(el)[+el.dataset.q] = el.value;
+    });
+    body.addEventListener('focusout', function(e){
+      const el = e.target;
+      if (!el.classList.contains('mrs-in')) return;
+      const raw = el.value.replace(/[^0-9.\-]/g, '');
+      const n = parseFloat(raw);
+      if (raw === '' || isNaN(n)) el.value = '';
+      else el.value = el.dataset.k === 'rate' ? n.toFixed(2) + '%' : sucFmt(n);
+      arrOf(el)[+el.dataset.q] = el.value; refreshMRS();
+    });
+  })();
+
+  licenseeEl.addEventListener('input', renderFloorSuc);
+  fyEl.addEventListener('input', renderFloorSuc);
+
+  (function(){
+    const body = document.getElementById('floorSucBody');
+    body.addEventListener('input', function(e){
+      const el = e.target;
+      if (!el.classList.contains('suc-in')) return;
+      const arr = floorSuc[el.dataset.g];
+      if (arr) { arr[+el.dataset.i] = el.value; refreshFloorSuc(); }
+    });
+    body.addEventListener('focusin', function(e){
+      const el = e.target;
+      if (!el.classList.contains('suc-in')) return;
+      el.value = el.value.replace(/,/g, '');
+      floorSuc[el.dataset.g][+el.dataset.i] = el.value;
+    });
+    body.addEventListener('focusout', function(e){
+      const el = e.target;
+      if (!el.classList.contains('suc-in')) return;
+      const raw = el.value.replace(/[^0-9.\-]/g, '');
+      el.value = raw === '' || isNaN(parseFloat(raw)) ? '' : sucFmt(parseFloat(raw));
+      floorSuc[el.dataset.g][+el.dataset.i] = el.value;
+      refreshFloorSuc();
+    });
+
+    // Right-click context menu
+    const menu = document.createElement('div');
+    menu.id = 'sucCtx';
+    menu.innerHTML = '<button type="button" data-m="add">Add Row</button><button type="button" data-m="del">Delete Row</button><button type="button" data-m="cancel">Cancel</button>';
+    document.body.appendChild(menu);
+    let ctx = null;
+    function hide(){ menu.style.display = 'none'; ctx = null; }
+    body.addEventListener('contextmenu', function(e){
+      const tr = e.target.closest('tr.suc-agr-row');
+      if (!tr) { hide(); return; }
+      e.preventDefault();
+      ctx = { g: tr.dataset.g, i: +tr.dataset.i };
+      menu.querySelector('[data-m="del"]').disabled = (ctx.i === 0); // (a) and (c) cannot be deleted
+      menu.style.display = 'block';
+      const w = menu.offsetWidth, h = menu.offsetHeight;
+      menu.style.left = Math.max(4, Math.min(e.clientX, window.innerWidth - w - 4)) + 'px';
+      menu.style.top  = Math.max(4, Math.min(e.clientY, window.innerHeight - h - 4)) + 'px';
+    });
+    menu.addEventListener('click', function(e){
+      const b = e.target.closest('button[data-m]');
+      if (!b || b.disabled || !ctx) return;
+      const arr = floorSuc[ctx.g];
+      if (b.dataset.m === 'add') arr.splice(ctx.i + 1, 0, '');
+      else if (b.dataset.m === 'del' && ctx.i > 0) arr.splice(ctx.i, 1);
+      hide();
+      if (b.dataset.m !== 'cancel') renderFloorSuc();
+    });
+    document.addEventListener('mousedown', function(e){ if (!menu.contains(e.target)) hide(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hide(); });
+    window.addEventListener('wheel', hide, { passive: true });
+    window.addEventListener('resize', hide);
+  })();
+
+  // WA Table Events
+  document.getElementById('waBody').addEventListener('input', function(e) {
+    const el = e.target;
+    if (el.dataset.waKey && el.dataset.waF === 'quantum') {
+      const key = el.dataset.waKey;
+      if (!waData[key]) waData[key] = {};
+      waData[key]['quantum'] = el.value;
+      
+      const tr = el.closest('tr');
+      const inputs = tr.querySelectorAll('input');
+      const bandVal = inputs[1].value;
+      const qNum = parseFloat(el.value.replace(/[^0-9.]/g, '')) || 0;
+      let q16Num = qNum;
+      const bandNum = parseFloat(bandVal.replace(/[^0-9.]/g, ''));
+      if (!isNaN(bandNum) && bandNum > 0 && bandNum <= 2100) {
+          q16Num = qNum * 2;
+      }
+      inputs[2].value = q16Num > 0 ? q16Num.toString() : '';
+      
+      updateWACalculations();
+    } else if (el.dataset.waKey && el.dataset.waF === 'rate') {
+      const key = el.dataset.waKey;
+      if (!waData[key]) waData[key] = {};
+      waData[key]['rate'] = el.value;
+      updateWACalculations();
+    }
+  });
+
+  document.getElementById('waBody').addEventListener('focusin', function(e) {
+    const el = e.target;
+    if (el.dataset.waKey && el.dataset.waF === 'rate') {
+      let raw = el.value.replace('%', '').trim();
+      el.value = raw;
+    }
+  });
+
+  document.getElementById('waBody').addEventListener('focusout', function(e) {
+    const el = e.target;
+    if (el.dataset.waKey && el.dataset.waF === 'rate') {
+      let val = el.value.replace(/[^0-9.]/g, '').trim();
+      if (val) {
+        const num = parseFloat(val);
+        if (!isNaN(num)) {
+          el.value = num.toFixed(2) + '%';
+        }
+      } else {
+        el.value = '';
+      }
+      const key = el.dataset.waKey;
+      if (!waData[key]) waData[key] = {};
+      waData[key]['rate'] = el.value;
+      updateWACalculations();
+    }
+  });
+
+  function onFloorEdit(e){
+    const el = e.target;
+    if (!el || !el.dataset || el.dataset.t === undefined) return;
+    const ti = +el.dataset.t, ri = +el.dataset.r, f = el.dataset.f;
+    if (isNaN(ti) || isNaN(ri) || !f) return;
+    if (!floorTables[ti] || !floorTables[ti].rows[ri]) return;
+    floorTables[ti].rows[ri][f] = el.value;
+    renderWeightedAverage(); // Update immediately
+  }
+  floorWrap.addEventListener('input', onFloorEdit);
+  floorWrap.addEventListener('change', onFloorEdit);
+
+  floorWrap.addEventListener('dblclick', function(e){
+    const span = e.target.closest('.editable-label');
+    if (!span) return;
+    const ti = +span.dataset.t;
+    if (!floorTables[ti]) return;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'label-input';
+    input.value = floorTables[ti].customLabel;
+    span.replaceWith(input);
+    input.focus();
+    input.select();
+
+    let committed = false;
+    function commit(){
+      if (committed) return;
+      committed = true;
+      const v = (input.value || '').trim() || 'XXXXXXXXX';
+      floorTables[ti].customLabel = v;
+      renderFloorTables();
+    }
+    input.addEventListener('blur', commit);
+    input.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter') { ev.preventDefault(); input.blur(); }
+      else if (ev.key === 'Escape') { committed = true; renderFloorTables(); }
+    });
+  });
+
+  floorWrap.addEventListener('keydown', function(e){
+    if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) return;
+    const el = e.target;
+    if (!el || !el.matches('input, select')) return;
+    if (el.classList.contains('label-input')) return;
+    if (el.classList.contains('q-input')) return;
+    const td = el.closest('td');
+    const tr = td && td.closest('tr');
+    if (!tr) return;
+    const tbody = tr.parentElement;
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const ri = rows.indexOf(tr);
+    const cells = Array.from(tr.querySelectorAll('td'));
+    const ci = cells.indexOf(td);
+
+    let targetRow = ri, targetCol = ci;
+    if (e.key === 'ArrowUp')    targetRow = ri - 1;
+    if (e.key === 'ArrowDown')  targetRow = ri + 1;
+    if (e.key === 'ArrowLeft')  targetCol = ci - 1;
+    if (e.key === 'ArrowRight') targetCol = ci + 1;
+
+    if (targetRow < 0 || targetRow >= rows.length) return;
+    if (targetCol < 0 || targetCol >= cells.length) return;
+
+    const targetCell = rows[targetRow].querySelectorAll('td')[targetCol];
+    const targetEl = targetCell && targetCell.querySelector('input, select');
+    if (!targetEl) return;
+
+    e.preventDefault();
+    targetEl.focus();
+    if (targetEl.select) { try { targetEl.select(); } catch(x){} }
+  });
+
+  floorWrap.addEventListener('click', function(e){
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const ti = btn.dataset.t !== undefined ? +btn.dataset.t : -1;
+    const ri = btn.dataset.r !== undefined ? +btn.dataset.r : -1;
+
+    if (act === 'addtable') {
+      if (floorTables.length >= 4) return;
+      floorTables.push(makeFloorTable());
+      renderFloorTables();
+    } else if (act === 'addrow') {
+      floorTables[ti].rows.splice(ri + 1, 0, makeFloorRow());
+      renderFloorTables();
+    } else if (act === 'delrow') {
+      floorTables[ti].rows.splice(ri, 1);
+      if (!floorTables[ti].rows.length) floorTables[ti].rows.push(makeFloorRow());
+      renderFloorTables();
+    } else if (act === 'deltable') {
+      const _tn = floorWrap.querySelectorAll('.tno')[ti];
+      if (!confirm('Delete ' + (_tn ? _tn.textContent : 'this table') + ' and all its rows?')) return;
+      floorTables.splice(ti, 1);
+      renderFloorTables();
+    }
+  });
+
+  // Global question buttons
+  document.querySelector('.global-qa').addEventListener('click', function(e) {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    
+    if (act === 'addquestion-global') {
+      globalQuestions.push({ text: '', answer: '' });
+      renderGlobalQA();
+    } else if (act === 'delquestion-global') {
+      const qi = +btn.dataset.q;
+      globalQuestions.splice(qi, 1);
+      renderGlobalQA();
+    }
+  });
+
+  // --- Init & Reset ---
+  document.getElementById('fy').addEventListener('input', updateAll);
+
+  function getState() {
+    return JSON.parse(JSON.stringify({
+      licensee: document.getElementById('licensee').value,
+      fy: document.getElementById('fy').value,
+      assessmentMode: assessmentModeEl.value,
+      assessmentModeOther: assessmentModeOtherEl.value,
+      assessmentDate: document.getElementById('assessmentDate').value,
+      agrApplicable: agrApplicableEl.checked,
+      enterAgr: enterAgrEl.checked,
+      calcAgr: calcAgrEl.checked,
+      floorApplicable: floorApplicableEl.checked,
+      data31: data31,
+      floorTables: floorTables,
+      globalQuestions: globalQuestions,
+      globalNotes: globalNotes,
+      waData: waData,
+      waMinSucApplicable: waMinSucApplicable,
+      waMinSucRate: waMinSucRate,
+      waNotes: waNotes,
+      floorSuc: floorSuc,
+      mrsAgr: mrsAgr,
+      mrsRate: mrsRate
+    }));
+  }
+
+  function blankState() {
+    return {
+      licensee: '', fy: '', assessmentMode: 'As per CCA, Kerala', assessmentModeOther: '', assessmentDate: '',
+      agrApplicable: false, enterAgr: true, calcAgr: true, floorApplicable: false,
+      data31: [{ year:'', tech:'', date:'', amount:0 }],
+      floorTables: [ makeFloorTable() ],
+      globalQuestions: [
+        { text: 'Whether WAR of 2016-17 excludes spectrums auctioned in 2300 MHz and 2500 MHz prior to 2016?', answer: 'No' },
+        { text: 'Whether Cumulative AGR Applicable?', answer: 'No' }
+      ],
+      globalNotes: '', waData: {}, waMinSucApplicable: false, waMinSucRate: '', waNotes: '',
+      floorSuc: { agr16: [''], agrFY: [''] }, mrsAgr: ['', '', '', ''], mrsRate: ['', '', '', '']
+    };
+  }
+
+  function applyState(state) {
+    
+    document.getElementById('licensee').value = state.licensee || '';
+    document.getElementById('fy').value = state.fy || '';
+    assessmentModeEl.value = state.assessmentMode || 'As per CCA, Kerala';
+    otherModeWrap.hidden = assessmentModeEl.value !== 'Other';
+    assessmentModeOtherEl.value = state.assessmentModeOther || '';
+    document.getElementById('assessmentDate').value = state.assessmentDate || '';
+    
+    agrApplicableEl.checked = !!state.agrApplicable;
+    enterAgrEl.checked = !!state.enterAgr;
+    calcAgrEl.checked = !!state.calcAgr;
+    floorApplicableEl.checked = !!state.floorApplicable;
+    
+    data31 = state.data31 || [{ year:'', tech:'', date:'', amount:0 }];
+    
+    if (state.floorTables && state.floorTables.length > 0) {
+      floorTables = state.floorTables;
+    } else {
+      floorTables = [ makeFloorTable() ];
+    }
+    
+    globalQuestions = state.globalQuestions || [
+      { text: 'Whether WAR of 2016-17 excludes spectrums auctioned in 2300 MHz and 2500 MHz prior to 2016?', answer: 'No' },
+      { text: 'Whether Cumulative AGR Applicable?', answer: 'No' }
+    ];
+    globalNotes = state.globalNotes || '';
+    waData = state.waData || {};
+    waMinSucApplicable = !!state.waMinSucApplicable;
+    waMinSucRate = state.waMinSucRate || '';
+    waNotes = state.waNotes || '';
+    floorSuc = { agr16: [''], agrFY: [''] };
+    mrsAgr = (Array.isArray(state.mrsAgr) && state.mrsAgr.length === 4) ? state.mrsAgr.map(String) : ['', '', '', ''];
+    mrsRate = (Array.isArray(state.mrsRate) && state.mrsRate.length === 4) ? state.mrsRate.map(String) : ['', '', '', ''];
+    if (state.floorSuc) {
+      ['agr16', 'agrFY'].forEach(function(k){
+        if (Array.isArray(state.floorSuc[k]) && state.floorSuc[k].length) floorSuc[k] = state.floorSuc[k].map(String);
+      });
+    }
+    
+    document.getElementById('waMinSucApplicable').checked = waMinSucApplicable;
+    document.getElementById('waMinSucWrap').hidden = !waMinSucApplicable;
+    document.getElementById('waMinSucRate').value = waMinSucRate;
+    document.getElementById('waNotes').value = waNotes;
+    
+    renderTable31();
+    renderGlobalQA();
+    renderFloorTables();
+    applyApplicability();
+    updateAll();
+  }
+
+  function doReset() {
+    if (!confirm('Clear all entries?')) return;
+    applyState(blankState());
+  }
+  document.getElementById('resetBtnTop').addEventListener('click', doReset);
+
+  // --- Import / Export ---
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = '.suc,.txt';
+  fileInput.style.display = 'none';
+  document.body.appendChild(fileInput);
+
+  document.getElementById('btnImport').addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      try {
+        const state = JSON.parse(evt.target.result);
+        applyState(JSON.parse(evt.target.result));
+        alert('Data imported successfully.');
+      } catch (err) {
+        console.error(err);
+        alert('Invalid file format. Please ensure it is a valid .suc file.');
+      }
+      fileInput.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const state = getState();
+    
+    const dataStr = "data:text/plain;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+    const a = document.createElement('a');
+    a.href = dataStr;
+    a.download = "Part2-PresumptiveAGR & Floor Calculation.suc";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  // Excel Export
+  document.getElementById('btnExcel').addEventListener('click', () => {
+    let csv = document.getElementById('tnoA1').textContent + ': Spectrum Bid Amount Details\nYear of Auction,Spect. Technology,Date,Bid Amount\n';
+    data31.forEach(r => {
+      csv += `"${r.year}","${r.tech}","${r.date}","${r.amount}"\n`;
+    });
+    csv += '\n\nFloor Tables\n';
+    const floorNos = floorWrap.querySelectorAll('.tno');
+    floorTables.forEach((tbl, i) => {
+      csv += `${floorNos[i] ? floorNos[i].textContent : 'Table 3.x'}: Floor Amount Details\nSl No,Frequency Band,Technology,Admin Allotment/Auction Year,Quantum of Spectrum,Is Shared,Spectrum Effective Date,Spectrum Expiry Date\n`;
+      tbl.rows.forEach((r, ri) => {
+        csv += `${ri+1},"${r.band}","${r.tech}","${r.year}","${r.quantum}","${r.shared}","${r.eff}","${r.exp}"\n`;
+      });
+    });
+    csv += '\n\n' + document.getElementById('tnoWA').textContent + ': Weighted Average Table\nSl No,Frequency Band,Quantum of Spectrum,Quantum from 16.08.2016,SUC Rate\n';
+    document.querySelectorAll('#waBody tr').forEach((tr, i) => {
+      const cells = tr.querySelectorAll('input');
+      if (cells.length === 4) {
+        csv += `${i+1},"${cells[0].value}","${cells[1].value}","${cells[2].value}","${cells[3].value}"\n`;
+      }
+    });
+    
+    const mc = mrsCalc();
+    csv += '\n\n' + document.getElementById('tnoMRS').textContent + ': Calculation of Minimum Revenue Share Due\nSl No,Description,' + mc.quarters.map(q => `"${q.name} (${q.from} to ${q.to})"`).join(',') + '\n';
+    mc.rows.forEach(r => {
+      csv += `${r.sl},"${r.label}",` + r.vals.map(v => r.pct ? (v * 100).toFixed(2) + '%' : Math.ceil(Math.round(v * 100) / 100)).join(',') + '\n';
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'SUC_Export.csv';
+    link.click();
+  });
+
+  // --- Print ---
+  function buildPrint() {
+    let h = '';
+    let tNo = 0;
+    const tn = () => 'Table 3.' + (++tNo);
+    const cap = (t, title) => '<div class="ps-cap"><b>' + t + '</b> : ' + title + '</div>';
+
+    h += '<div class="ps-h"><b>SUC ASSESSMENT</b><h1>PART III: PRESUMPTIVE AGR &amp; FLOOR SUC CALCULATION</h1></div>';
+
+    const lic = document.getElementById('licensee').value || '—';
+    const fy = document.getElementById('fy').value || '—';
+    let modeStr = assessmentModeEl.value;
+    if (modeStr === 'Other' && assessmentModeOtherEl.value.trim() !== '') {
+      modeStr = assessmentModeOtherEl.value.trim();
+    }
+    const date = fmtDMY(document.getElementById('assessmentDate').value);
+
+    h += '<table class="ps-meta" style="margin-bottom:6px"><tbody>'
+      +  '<tr><td class="k">Licensee</td><td class="v">' + esc(lic) + '</td><td class="k">Financial Year</td><td class="v">' + esc(fy) + '</td></tr>'
+      +  '<tr><td class="k">Mode of Assessment</td><td class="v">' + esc(modeStr) + '</td><td class="k">Date of Assessment</td><td class="v">' + esc(date) + '</td></tr>'
+      +  '</tbody></table>';
+
+    if (agrApplicableEl.checked && (enterAgrEl.checked || calcAgrEl.checked)) {
+      h += '<div class="ps-sec">A. Presumptive AGR Calculation</div>';
+
+      if (enterAgrEl.checked) {
+        h += '<div class="ps-tbl">' + cap(tn(), 'Spectrum Bid Amount Details');
+        h += '<table><colgroup><col style="width:20%"><col style="width:22%"><col style="width:28%"><col style="width:30%"></colgroup>';
+        h += '<thead><tr><th>Year of Auction</th><th>Spect. Technology</th><th>Date<br>(LoI or Effective Date Whichever is Later)</th><th>Bid Amount</th></tr></thead><tbody>';
+        let total = 0;
+        data31.forEach(row => {
+          total += row.amount;
+          h += `<tr><td class="c">${esc(row.year) || '—'}</td><td class="c">${esc(row.tech) || '—'}</td><td class="c">${esc(row.date) || '—'}</td><td class="r">₹ ${formatINR(row.amount)}</td></tr>`;
+        });
+        h += `<tr class="tt"><td colspan="3" class="r">Total</td><td class="r">₹ ${formatINRUp(total)}</td></tr>`;
+        h += '</tbody></table></div>';
+      }
+
+      if (calcAgrEl.checked) {
+        h += '<div class="ps-tbl">' + cap(tn(), 'Calculation of Presumptive AGR');
+        h += '<table><colgroup><col style="width:8%"><col style="width:13%"><col style="width:13%"><col style="width:16%"><col style="width:16%"><col style="width:17%"><col style="width:17%"></colgroup>';
+        h += '<thead><tr><th>Quarter</th><th>From</th><th>To</th><th>Total Bid Amount<br>(A)</th><th>5% of Bid Amount<br>(B)</th><th>Presumptive AGR for Period (C=B/4)</th><th>Presumptive AGR for Quarter</th></tr></thead><tbody>';
+        const match = fy.match(/(\d{4})/);
+        if (match) {
+          const startYear = parseInt(match[1]);
+          const quarters = [
+            { name: 'Q1', start: new Date(startYear, 3, 1), end: new Date(startYear, 5, 30) },
+            { name: 'Q2', start: new Date(startYear, 6, 1), end: new Date(startYear, 8, 30) },
+            { name: 'Q3', start: new Date(startYear, 9, 1), end: new Date(startYear, 11, 31) },
+            { name: 'Q4', start: new Date(startYear + 1, 0, 1), end: new Date(startYear + 1, 2, 31) }
+          ];
+          quarters.forEach(q => {
+            const { segments, quarterAvg } = getQuarterSegments(q.start, q.end, data31);
+            const rowspan = segments.length;
+            segments.forEach((seg, idx) => {
+              h += '<tr>';
+              if (idx === 0) h += `<td rowspan="${rowspan}" class="c b">${q.name}</td>`;
+              h += `<td class="c">${formatDate(seg.start)}</td>`;
+              h += `<td class="c">${formatDate(seg.end)}</td>`;
+              h += `<td class="r">₹ ${formatINRUp(seg.A)}</td>`;
+              h += `<td class="r">₹ ${formatINRUp(seg.B)}</td>`;
+              h += `<td class="r">₹ ${formatINRUp(seg.C)}</td>`;
+              if (idx === 0) h += `<td rowspan="${rowspan}" class="r b">₹ ${formatINRUp(quarterAvg)}</td>`;
+              h += '</tr>';
+            });
+          });
+        } else {
+          h += '<tr><td colspan="7" class="c">Invalid Financial Year.</td></tr>';
+        }
+        h += '</tbody></table></div>';
+      }
+    }
+
+    if (floorApplicableEl.checked) {
+      h += '<div class="ps-sec">B. Floor Amount Calculation</div>';
+      if (floorTables.length === 0) {
+        h += '<div class="ps-note">No floor tables.</div>';
+      } else {
+        floorTables.forEach(function(tbl){
+          h += '<div class="ps-tbl flow">' + cap(tn(), 'GSM Spectrum Details of FY 2016-17 (' + esc(tbl.customLabel) + ')');
+          h += '<table class="floor-print"><colgroup>'
+             +   '<col style="width:6%"><col style="width:14%"><col style="width:11%">'
+             +   '<col style="width:13%"><col style="width:16%"><col style="width:8%">'
+             +   '<col style="width:16%"><col style="width:16%">'
+             + '</colgroup><thead><tr>'
+             +   '<th>Sl No</th><th>Frequency Band</th><th>Technology</th>'
+             +   '<th>Admin Allotment/<br>Auction Year</th><th>Quantum of Spectrum</th>'
+             +   '<th>Is Shared</th><th>Spectrum Effective Date</th><th>Spectrum Expiry Date</th>'
+             + '</tr></thead><tbody>';
+          tbl.rows.forEach(function(r, ri){
+            h += '<tr>'
+               +   '<td class="c">' + (ri + 1) + '</td>'
+               +   '<td class="c">' + (esc(r.band) || '—') + '</td>'
+               +   '<td class="c">' + (esc(r.tech) || '—') + '</td>'
+               +   '<td class="c">' + (esc(r.year) || '—') + '</td>'
+               +   '<td class="c">' + (esc(r.quantum) || '—') + '</td>'
+               +   '<td class="c">' + (esc(r.shared) || 'No') + '</td>'
+               +   '<td class="c">' + fmtDMY(r.eff) + '</td>'
+               +   '<td class="c">' + fmtDMY(r.exp) + '</td>'
+               + '</tr>';
+          });
+          h += '</tbody></table></div>';
+        });
+
+        // Notes (global questions + notes)
+        const qs = globalQuestions.filter(q => q.text && q.text.trim());
+        if (qs.length) {
+          h += '<div class="ps-tbl"><table><colgroup><col style="width:6%"><col style="width:80%"><col style="width:14%"></colgroup>'
+             + '<thead><tr><th>Sl No</th><th>Notes</th><th>Answer</th></tr></thead><tbody>';
+          qs.forEach((q, i) => {
+            h += '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(q.text) + '</td><td class="c b">' + (q.answer ? esc(q.answer) : '—') + '</td></tr>';
+          });
+          h += '</tbody></table></div>';
+        }
+        if (globalNotes.trim()) {
+          h += '<div class="ps-note"><b>Notes</b>' + esc(globalNotes) + '</div>';
+        }
+
+        // Weighted Average Table Print
+        h += '<div class="ps-tbl flow">' + cap(tn(), 'Determination of Weighted Average Rate for Floor Amount Calculation (excluding spectrum held in 2300 Mhz and 2500 Mhz prior to 2016 auction)');
+        h += '<div style="margin-bottom:4px; font-weight:bold; font-size:8pt;">Whether minimum SUC Rate Applicable: ' + (waMinSucApplicable ? 'Yes' : 'No');
+        if (waMinSucApplicable) {
+          h += ' (Minimum SUC Rate: ' + (waMinSucRate || '0') + '%)';
+        }
+        h += '</div>';
+        h += '<table><colgroup><col style="width:8%"><col style="width:20%"><col style="width:22%"><col style="width:25%"><col style="width:25%"></colgroup>';
+        h += '<thead><tr><th>Sl No</th><th>Frequency Band (in MHz)</th><th>Quantum of Spectrum (in MHz)</th><th>Quantum of Spectrum from 16.08.2016 (in MHz)</th><th>SUC Rate Applicable</th></tr></thead><tbody>';
+        const rows = document.querySelectorAll('#waBody tr');
+        let printWaHtml = '';
+        rows.forEach(tr => {
+          const cells = tr.querySelectorAll('td');
+          if (cells.length === 5) {
+            printWaHtml += `<tr>
+              <td class="c">${cells[0].textContent}</td>
+              <td class="c">${esc(cells[1].querySelector('input').value)}</td>
+              <td class="c">${esc(cells[2].querySelector('input').value)}</td>
+              <td class="c">${esc(cells[3].querySelector('input').value)}</td>
+              <td class="c">${esc(cells[4].querySelector('input').value)}</td>
+            </tr>`;
+          } else if (cells.length === 1) {
+            printWaHtml += '<tr><td colspan="5" class="c">No eligible spectrum data available.</td></tr>';
+          }
+        });
+        h += printWaHtml;
+        const waAvgQuantum = document.getElementById('waAvgQuantumCell').textContent;
+        const waAvgRate = document.getElementById('waAvgRateCell').textContent;
+        h += `<tr class="tt"><td colspan="3" class="r">Weighted Average Rate</td><td class="c">${waAvgQuantum}</td><td class="c">${waAvgRate}</td></tr>`;
+        h += '</tbody></table></div>';
+
+        if (waNotes.trim()) {
+          h += '<div class="ps-note"><b>Notes (Weighted Average Table)</b>' + esc(waNotes) + '</div>';
+        }
+
+        // Floor SUC Calculation Table Print
+        h += '<div class="ps-tbl">' + cap(tn(), 'Calculation of Floor SUC');
+        h += '<table><colgroup><col style="width:8%"><col style="width:62%"><col style="width:30%"></colgroup><thead><tr><th>Sl No</th><th>Description</th><th>Value</th></tr></thead><tbody>';
+        const pd = sucDescs();
+        const pc = sucCalc();
+        const pGroup = function(key, first, tot, desc, totDesc, totVal){
+          floorSuc[key].forEach(function(v, i){
+            h += '<tr><td class="c">' + (i === 0 ? first : '') + '</td><td>' + (i === 0 ? '' : '&#8627; ') + esc(desc) + '</td><td class="r">' + (sucNum(v) ? '₹ ' + sucFmt(sucNum(v)) : '—') + '</td></tr>';
+          });
+          if (floorSuc[key].length > 1) {
+            h += '<tr class="tt"><td class="c">' + tot + '</td><td>' + esc(totDesc) + '</td><td class="r">₹ ' + sucFmt2(totVal) + '</td></tr>';
+          }
+        };
+        const PL = sucLetters();
+        pGroup('agr16', PL.agr16, PL.tot16, pd.a, pd.b, pc.t16);
+        pGroup('agrFY', PL.agrFY, PL.totFY, pd.c, pd.d, pc.tFY);
+        h += '<tr><td class="c">' + PL.e + '</td><td>' + esc(pd.e) + '</td><td class="r">' + currentFloorRate.toFixed(2) + '%</td></tr>';
+        h += '<tr class="hl"><td class="c">' + PL.f + '</td><td>' + esc(pd.f) + '</td><td class="r">₹ ' + sucFmt2(pc.f) + '</td></tr>';
+        h += '<tr><td class="c">' + PL.g + '</td><td>' + esc(pd.g) + '</td><td class="r">₹ ' + sucFmt2(pc.g) + '</td></tr>';
+        h += '</tbody></table></div>';
+      }
+    }
+
+    // Section C: Minimum Revenue Share Due (always printed)
+    h += '<div class="ps-sec">C. Calculation of Minimum Revenue Share Due</div>';
+    const mc = mrsCalc();
+    h += '<div class="ps-tbl">' + cap(tn(), 'Calculation of Minimum Revenue Share Due');
+    h += '<table><colgroup><col style="width:6%"><col style="width:30%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th>Sl No</th><th>Description</th>';
+    mc.quarters.forEach(q => { h += '<th>' + q.name + '<br><span style="font-weight:400">From: ' + q.from + '<br>To: ' + q.to + '</span></th>'; });
+    h += '</tr></thead><tbody>';
+    mc.rows.forEach(r => {
+      h += '<tr' + (r.hl ? ' class="hl"' : '') + '><td class="c">' + r.sl + '</td><td' + (r.bold ? ' class="b"' : '') + '>' + esc(r.label) + '</td>';
+      r.vals.forEach(v => { h += '<td class="r' + (r.bold ? ' b' : '') + '">' + mrsFmt(r, v) + '</td>'; });
+      h += '</tr>';
+    });
     h += '</tbody></table></div>';
+
     document.getElementById('printSheet').innerHTML = h;
   }
 
   document.getElementById('printTop').addEventListener('click', () => { buildPrint(); window.print(); });
-  document.getElementById('printBtn').addEventListener('click', () => { buildPrint(); window.print(); });
   window.addEventListener('beforeprint', buildPrint);
 
-  // Initial Render
+  // --- Assessment tabs ---
+  let tabs = [ { name: 'Assessment 1', state: null } ];
+  let activeTab = 0;
+  let tabSeq = 1;
+  const tabbarEl = document.getElementById('tabbar');
+
+  function renderTabs() {
+    let h = '<span class="tb-label">Assessment</span>';
+    tabs.forEach(function(t, i){
+      h += '<span class="tab-pill' + (i === activeTab ? ' active' : '') + '" data-i="' + i + '" title="Double-click to rename">'
+         + '<span class="tab-name">' + esc(t.name) + '</span>'
+         + (tabs.length > 1 ? '<button type="button" class="tab-x" data-x="' + i + '" title="Close">×</button>' : '')
+         + '</span>';
+    });
+    h += '<button type="button" class="tab-add" id="tabAdd" title="New assessment">+</button>';
+    tabbarEl.innerHTML = h;
+  }
+  function saveCurrentTab() { tabs[activeTab].state = getState(); }
+  function loadTab(i) {
+    activeTab = i;
+    applyState(tabs[i].state || blankState());
+    renderTabs();
+  }
+  tabbarEl.addEventListener('click', function(e){
+    const x = e.target.closest('[data-x]');
+    if (x) {
+      e.stopPropagation();
+      const i = +x.dataset.x;
+      if (!confirm('Close "' + tabs[i].name + '"? Its data will be lost unless exported.')) return;
+      if (i === activeTab) {
+        tabs.splice(i, 1);
+        loadTab(Math.min(i, tabs.length - 1));
+      } else {
+        saveCurrentTab();
+        const cur = tabs[activeTab];
+        tabs.splice(i, 1);
+        activeTab = tabs.indexOf(cur);
+        renderTabs();
+      }
+      return;
+    }
+    if (e.target.closest('#tabAdd')) {
+      saveCurrentTab();
+      tabs.push({ name: 'Assessment ' + (++tabSeq), state: null });
+      loadTab(tabs.length - 1);
+      return;
+    }
+    const pill = e.target.closest('.tab-pill');
+    if (pill) {
+      const i = +pill.dataset.i;
+      if (i === activeTab) return;
+      saveCurrentTab();
+      loadTab(i);
+    }
+  });
+  tabbarEl.addEventListener('dblclick', function(e){
+    const pill = e.target.closest('.tab-pill');
+    if (!pill || e.target.closest('.tab-x')) return;
+    const i = +pill.dataset.i;
+    const nm = prompt('Rename assessment', tabs[i].name);
+    if (nm && nm.trim()) { tabs[i].name = nm.trim(); renderTabs(); }
+  });
+  renderTabs();
+
+  // Initial render
   renderTable31();
+  renderGlobalQA();
+  renderFloorTables();
+  applyApplicability();
   updateAll();
 })();
 </script>
