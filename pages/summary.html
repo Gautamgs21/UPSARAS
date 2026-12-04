@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Part VII: Summary</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aptos+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ---------- design tokens ---------- */
     :root {
@@ -23,9 +20,9 @@
       --red: #9C3B31;
       --red-soft: #F3DEDA;
       --green: #2E7D32;
-      --font-sans: "Aptos Display", -apple-system, "Segoe UI", sans-serif;
-      --font-serif: "Aptos Display", -apple-system, "Segoe UI", sans-serif;
-      --font-mono: "Aptos Display", -apple-system, "Segoe UI", sans-serif;
+      --font-sans: "Aptos Serif", Cambria, Georgia, serif;
+      --font-serif: "Aptos Serif", Cambria, Georgia, serif;
+      --font-mono: "Aptos Serif", Cambria, Georgia, serif;
       --radius: 4px;
       --shadow-card: 0 1px 3px rgba(0,0,0,0.03);
       --transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -88,6 +85,7 @@
     }
 
     * { box-sizing: border-box; }
+    button, input, select, textarea { font-family: var(--font-sans); }
     html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     html, body { height: 100%; }
     body {
@@ -95,7 +93,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 15px;
+      font-size: 16.33px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       transition: var(--transition);
@@ -123,7 +121,7 @@
     header.masthead .title-block { max-width: 760px; }
     header.masthead .eyebrow {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12.83px;
       letter-spacing: 0.04em;
       color: var(--brass);
       margin-bottom: 8px;
@@ -132,18 +130,18 @@
     header.masthead h1 {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: 26px;
+      font-size: 27.33px;
       margin: 0 0 6px;
       line-height: 1.18;
     }
     header.masthead .asof {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13.33px;
       color: var(--ink-soft);
       text-align: right;
       white-space: nowrap;
     }
-    header.masthead .asof b { color: var(--ink); font-weight: 600; display: block; font-size: 13px; }
+    header.masthead .asof b { color: var(--ink); font-weight: 600; display: block; font-size: 14.33px; }
 
     .theme-toggle {
       display: flex;
@@ -160,7 +158,7 @@
     }
     .theme-toggle button {
       font-family: var(--font-sans);
-      font-size: 11.5px;
+      font-size: 12.83px;
       padding: 6px 14px;
       border-radius: 40px;
       border: none;
@@ -206,7 +204,7 @@
       color: var(--ink-soft);
       cursor: pointer;
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 13.33px;
       font-weight: 500;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -214,8 +212,8 @@
       transition: var(--transition);
     }
     .sidebar-toggle:hover { border-color: var(--brass); color: var(--brass); }
-    .sidebar-toggle .chev { font-size: 15px; line-height: 1; flex-shrink: 0; }
-    .sidebar-toggle .label { font-size: 11.5px; }
+    .sidebar-toggle .chev { font-size: 16.33px; line-height: 1; flex-shrink: 0; }
+    .sidebar-toggle .label { font-size: 12.83px; }
 
     body.sidebar-collapsed .grid { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; }
     body.sidebar-collapsed #inputCol { display: none; }
@@ -225,7 +223,7 @@
     body.sidebar-collapsed .sidebar-toggle .label {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      font-size: 10.5px;
+      font-size: 11.83px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
     }
@@ -244,7 +242,7 @@
       body.sidebar-collapsed .sidebar-toggle { flex-direction: row; gap: 8px; padding: 9px 12px; }
       body.sidebar-collapsed .sidebar-toggle .label {
         writing-mode: horizontal-tb; transform: none; text-transform: none;
-        letter-spacing: 0.02em; font-size: 12px;
+        letter-spacing: 0.02em; font-size: 13.33px;
       }
     }
 
@@ -259,7 +257,7 @@
     }
     .panel h2 {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 16.33px;
       font-weight: 600;
       margin: 0 0 12px;
       display: flex;
@@ -283,7 +281,7 @@
       color: var(--ink-soft);
       border-radius: 3px;
       cursor: pointer;
-      font-size: 11px;
+      font-size: 12.33px;
       line-height: 1;
       padding: 0;
       transition: var(--transition);
@@ -292,7 +290,7 @@
 
     label {
       display: block;
-      font-size: 12px;
+      font-size: 13.33px;
       color: var(--ink-soft);
       margin-bottom: 4px;
       font-weight: 500;
@@ -308,7 +306,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 14.83px;
       transition: var(--transition);
     }
     input:focus, select:focus {
@@ -318,7 +316,7 @@
     }
     .field { margin-bottom: 14px; }
     .field:last-child { margin-bottom: 0; }
-    .input-hint { font-size: 11px; color: var(--ink-soft); margin-top: 8px; opacity: 0.9; }
+    .input-hint { font-size: 12.33px; color: var(--ink-soft); margin-top: 8px; opacity: 0.9; }
 
     .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
     button.primary {
@@ -330,7 +328,7 @@
       border-radius: 3px;
       font-family: var(--font-sans);
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: 14.83px;
       cursor: pointer;
       letter-spacing: 0.01em;
       transition: var(--transition);
@@ -343,7 +341,7 @@
       border: 1px solid var(--line);
       border-radius: 3px;
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 13.83px;
       cursor: pointer;
       transition: var(--transition);
     }
@@ -360,7 +358,7 @@
       border-radius: 3px;
       background: var(--paper);
       margin-bottom: 6px;
-      font-size: 12.5px;
+      font-size: 13.83px;
       transition: var(--transition);
     }
     .col-chip-row .name { font-weight: 600; color: var(--ink); }
@@ -372,7 +370,7 @@
       color: var(--red);
       border-radius: 2px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 14.33px;
       line-height: 1;
       padding: 0;
       transition: var(--transition);
@@ -395,7 +393,7 @@
     .doc-title {
       text-align: center;
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 17.33px;
       font-weight: 700;
       margin: 0 0 16px;
       padding-bottom: 12px;
@@ -412,7 +410,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-size: 12.5px;
+      font-size: 13.83px;
       padding: 14px 12px;
       margin: 40px 0 26px;
       color: var(--ink);
@@ -433,7 +431,7 @@
     table.doc-table td {
       border: 1px solid var(--line);
       padding: 5px 8px;
-      font-size: 12.5px;
+      font-size: 13.83px;
       vertical-align: middle;
       transition: var(--transition);
     }
@@ -441,7 +439,7 @@
       background: var(--paper);
       font-weight: 700;
       text-align: center;
-      font-size: 11px;
+      font-size: 12.33px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--ink);
@@ -479,7 +477,7 @@
       text-align: left;
       vertical-align: middle;
       padding: 7px 12px;
-      font-size: 12.5px;
+      font-size: 13.83px;
       letter-spacing: 0.03em;
       color: var(--ink);
     }
@@ -502,7 +500,7 @@
       background: transparent;
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13.83px;
       padding: 3px 5px;
       border-radius: 2px;
       text-align: right;
@@ -530,7 +528,7 @@
       background: transparent;
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 13.83px;
       font-weight: 500;
       padding: 3px 5px;
       border-radius: 2px;
@@ -561,7 +559,7 @@
       gap: 5px;
       margin-right: 16px;
       margin-bottom: 0;
-      font-size: 12.5px;
+      font-size: 13.83px;
       font-weight: 500;
       color: var(--ink);
       cursor: pointer;
@@ -594,21 +592,21 @@
       cursor: pointer;
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: 14.5px;
+      font-size: 15.83px;
     }
-    details.notes ul { margin: 12px 0 0; padding-left: 20px; font-size: 13px; color: var(--ink-soft); }
+    details.notes ul { margin: 12px 0 0; padding-left: 20px; font-size: 14.33px; color: var(--ink-soft); }
     details.notes li { margin-bottom: 8px; }
     details.notes code {
       font-family: var(--font-mono);
       background: var(--paper);
       padding: 1px 5px;
       border-radius: 2px;
-      font-size: 12px;
+      font-size: 13.33px;
     }
 
     footer {
       margin-top: 44px;
-      font-size: 11.5px;
+      font-size: 12.83px;
       color: var(--ink-soft);
       text-align: center;
     }
@@ -630,14 +628,14 @@
     }
     .ps-header .ps-title {
       font-family: var(--font-serif);
-      font-size: 13pt;
+      font-size: 14pt;
       font-weight: 700;
       color: #000;
       margin: 0;
       line-height: 1.15;
     }
     .ps-header .ps-eyebrow {
-      font-size: 7.5pt;
+      font-size: 8.5pt;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -645,13 +643,13 @@
       margin-bottom: 2px;
     }
     .ps-header .ps-asof {
-      font-size: 8.5pt;
+      font-size: 9.5pt;
       font-weight: 700;
       color: #000;
       text-align: right;
       white-space: nowrap;
     }
-    .ps-header .ps-asof span { font-weight: 400; display: block; font-size: 7.5pt; }
+    .ps-header .ps-asof span { font-weight: 400; display: block; font-size: 8.5pt; }
 
     .ps-row {
       display: grid;
@@ -672,7 +670,7 @@
       min-width: 0;
     }
     .ps-card h3 {
-      font-size: 8.5pt;
+      font-size: 9.5pt;
       font-weight: 700;
       color: #000;
       margin: 0 0 4px;
@@ -686,7 +684,7 @@
       display: flex;
       justify-content: space-between;
       gap: 6px;
-      font-size: 8pt;
+      font-size: 9pt;
       color: #000;
       padding: 1.5px 0;
       line-height: 1.35;
@@ -696,18 +694,18 @@
 
     /* Summary boxes in the print sheet — larger amount display */
     .ps-summary-box .ps-kv {
-      font-size: 9pt;
+      font-size: 10pt;
       padding: 4px 0 2px;
     }
     .ps-summary-box .ps-kv .v {
-      font-size: 10pt;
+      font-size: 11pt;
       font-weight: 700;
     }
 
     table.ps-mini {
       width: 100%;
       border-collapse: collapse;
-      font-size: 7.5pt;
+      font-size: 8.5pt;
       color: #000;
       margin-top: 2px;
       table-layout: fixed;
@@ -741,7 +739,7 @@
       padding: 3px 4px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      font-size: 7pt;
+      font-size: 8pt;
     }
     
     table.doc-table td.agr-lbl {
@@ -758,7 +756,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-size: 9pt;
+      font-size: 10pt;
       padding: 5px 8px;
       margin: 8px 0 5px;
       color: #000;
@@ -770,7 +768,7 @@
     .ps-ledger-card { break-inside: avoid; page-break-inside: avoid; }
     .ps-footer {
       margin-top: 6px;
-      font-size: 6.5pt;
+      font-size: 7.5pt;
       color: #000;
       text-align: right;
     }
@@ -805,7 +803,7 @@
         <h1>PART VII: SUMMARY OF SUC ASSESSMENT</h1>
       </div>
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-        <button class="ghost no-print" id="freshStartBtn" title="Delete browser cache and start with a blank form" style="padding:8px 14px; font-size:12.5px;">RESET ALL</button>
+        <button class="ghost no-print" id="freshStartBtn" title="Delete browser cache and start with a blank form" style="padding:8px 14px; font-size:13.83px;">RESET ALL</button>
         <div class="asof no-print">
           Dues computed upto<br><b id="asOnDisplay">—</b>
         </div>
@@ -848,7 +846,7 @@
                   <option value="E-Band">E-Band</option>
                   <option value="Other">Other</option>
                 </select>
-                <button type="button" class="ghost" id="addColBtn" style="padding:8px 12px; font-size:12.5px;">+ Add</button>
+                <button type="button" class="ghost" id="addColBtn" style="padding:8px 12px; font-size:13.83px;">+ Add</button>
               </div>
             </div>
             <div id="colList"></div>
@@ -1512,7 +1510,7 @@
       var list = document.getElementById('colList');
       if (!list) return;
       if (!state.columns.length) {
-        list.innerHTML = '<div style="font-size:12px;color:var(--ink-soft);padding:6px 2px;">No columns added yet.</div>';
+        list.innerHTML = '<div style="font-size:13.33px;color:var(--ink-soft);padding:6px 2px;">No columns added yet.</div>';
         return;
       }
       list.innerHTML = state.columns.map(function (c, i) {
