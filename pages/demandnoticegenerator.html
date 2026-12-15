@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUC Demand Notice Generator</title>
+<style>
+:root{--bg:#edf0f6;--panel:#fff;--ink:#14233a;--mute:#5a6b84;--line:#d3dbe8;--acc:#2a56c6;--onacc:#fff;--soft:#e3eafa;--sh:0 8px 28px #14233a26;color-scheme:light}
+[data-theme=dark]{--bg:#0d1420;--panel:#152033;--ink:#e5ebf5;--mute:#93a3bb;--line:#26354c;--acc:#86abff;--onacc:#0d1420;--soft:#1d2d48;--sh:0 8px 28px #000a;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.45 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1.15;flex:none}.brand b{font-size:17px}.brand small{color:var(--mute);font-size:12px}
+#tabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:2px;scrollbar-width:thin}
+.tab{white-space:nowrap;border-radius:999px;padding:6px 14px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.tab.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:600}.tab.ghost{border-style:dashed;color:var(--mute)}
+.acts{display:flex;gap:8px;flex:none}
+.btn{padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#seg{display:none;gap:8px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}#seg button{flex:1;padding:7px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}#seg .on{background:var(--soft);border-color:var(--acc);font-weight:600}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr)}
+#f{overflow:auto;padding:14px 16px 40px;background:var(--panel);border-right:1px solid var(--line);min-width:0}#p{overflow:auto;padding:22px 16px 60px;min-width:0}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:10px 14px;list-style:none;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--mute)}details[open]>summary::after{content:'–'}details[open]>summary{border-bottom:1px solid var(--line)}
+.bd,.in{padding:4px 14px 12px}.in{padding-top:10px}
+#f label,#dr label{display:grid;gap:4px;margin:8px 0;font-size:12.5px;color:var(--mute)}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}
+#rates table{width:100%;border-collapse:collapse;margin:6px 0}#rates th{font-size:12px;text-align:center;padding:2px;color:var(--mute)}#rates td{padding:2px}
+#bd{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}#bd.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(350px,92vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--sh);transform:translateX(105%);transition:transform .22s;z-index:21;overflow:auto;padding:14px}#dr.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:17px}
+.item{display:block;width:100%;text-align:left;padding:9px 12px;margin:0 0 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.item:hover{border-color:var(--acc)}
+#chk label{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px;color:var(--ink)}
+#doc{width:794px;margin:0 auto;background:#fff;color:#000;padding:48px;box-shadow:var(--sh);font:13.5px/1.4 'Aptos Serif',Georgia,serif;text-align:justify}
+#doc[contenteditable=true]{outline:3px solid var(--acc)}
+#doc h3{text-align:center;font-size:14px;margin:4px 0 18px;line-height:1.6}
+#doc table{border-collapse:collapse;width:100%;margin:10px 0}#doc td,#doc th{border:1px solid #000;padding:3px 6px;vertical-align:middle}#doc th{background:#f2f2f2;text-align:center}#doc td.n{text-align:right}
+#doc table.x td{border:0;padding:0}#doc li{margin:5px 0}.e{background:#ffe38a;border-radius:2px}
+#doc.simple{padding:32px;font-size:13px}#doc.simple .em{display:none}#doc.simple h3{font-weight:400}#doc.simple th{background:none}
+#calc{position:fixed;right:16px;bottom:16px;width:min(760px,calc(100vw - 24px));max-height:85dvh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:12px;display:none;z-index:15}
+#calc .ct{display:flex;gap:6px;margin-bottom:10px}#c2{overflow-x:auto}#calc table{border-collapse:collapse;width:100%;min-width:640px}
+#calc td,#calc th{border:1px solid var(--line);padding:2px 5px}#calc th{background:var(--soft)}#calc td input{border:0;background:transparent;text-align:right;border-radius:0;padding:5px}#calc input[readonly]{font-weight:700;background:var(--soft)}
+#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px}#keys button{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#disp{max-width:320px;margin-bottom:8px;text-align:right;font-size:22px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;display:none;z-index:30;box-shadow:var(--sh)}
+[hidden]{display:none!important}
+@media(max-width:900px){#seg{display:flex}main{grid-template-columns:minmax(0,1fr)}main.show-f #p,main.show-p #f{display:none}.brand small{display:none}.top{flex-wrap:wrap;gap:8px}#tabs{order:3;flex-basis:100%}#f{border-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,#seg,#f,#dr,#bd,#calc,#toast{display:none!important}body{display:block;height:auto;background:#fff}main{display:block}#p{overflow:visible;padding:0}#doc{padding:0;box-shadow:none;outline:0!important;zoom:1!important}.e{background:none}tr{break-inside:avoid}.br{break-after:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header class="top"><div class="brand"><b>SUC Demand Notice</b><small>CCA, Kerala</small></div><nav id="tabs"></nav><div class="acts"><button id="bc" class="btn pri">Calculator</button><button id="thm" class="btn" title="Light or dark" aria-label="Switch light or dark mode">◐</button><button id="bm" class="btn">Menu ☰</button></div></header>
+<div id="seg"><button data-s="f" class="on">Details</button><button data-s="p">Preview</button></div>
+<main class="show-f"><form id="f" onsubmit="return false"></form><section id="p"><article id="doc"></article></section></main>
+<div id="bd"></div>
+<aside id="dr" aria-label="Menu"><div class="dh"><b>Menu</b><button id="dx" class="btn">Close</button></div>
+<details class="grp" open><summary>Preview</summary><div class="in"><label>View<select id="view"><option value="t">Detailed (template)</option><option value="s">Simple (website)</option></select></label><button id="be" class="item">Edit preview</button><button id="br" class="item">Reset preview</button></div></details>
+<details class="grp" open><summary>Export</summary><div class="in"><button id="bp" class="item">Save as PDF</button><button id="bw" class="item">Download DOC</button><button id="bh" class="item">Copy HTML for website</button><button id="ap" class="item">All notices as PDF</button><button id="aw" class="item">All notices as DOC</button><button id="dnExport" class="item">Export field data (.dn)</button><button id="dnImport" class="item">Upload field data (.dn)</button><input id="dnFile" type="file" accept=".dn,text/plain,application/json" hidden></div></details>
+<details class="grp"><summary>Page setup</summary><div class="in"><label>Font<select id="font"><option>Aptos Serif</option><option>Aptos Display</option><option>Arial</option><option>Comic Sans MS</option><option>Courier New</option><option>Georgia</option><option>Lucida Sans Unicode</option><option>Tahoma</option><option>Times New Roman</option><option>Trebuchet MS</option><option>Verdana</option><option>Calibri</option><option>Typewriter</option></select></label><label>Paper<select id="paper"><option>A4</option><option>Letter</option><option>Legal</option></select></label></div></details>
+<details class="grp" id="gt"><summary>Technologies</summary><div class="in"><div id="chk"></div><input id="nt" placeholder="Enter technology name" hidden><button id="add" class="item" hidden style="margin-top:8px">Add technology</button></div></details></aside>
+<div id="calc"><div class="ct"><button id="t1" class="btn pri">Regular</button><button id="t2" class="btn">SUC dues</button><button id="cx" class="btn" style="margin-left:auto">✕ Close</button></div>
+<div id="c1"><input id="disp" placeholder="0"><div id="keys"></div></div>
+<div id="c2" hidden><label style="width:200px">Interest up to<input type="date" id="upto" value="2026-09-30"></label><table id="g"></table><p style="font-size:12px">Paste an Excel block into any cell. Right-click a cell to copy it. <button id="clr" class="btn">Clear grid</button></p></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const years=[];for(let y=2027;y>=2005;y--)years.push(y+'-'+String(y+1).slice(2));
+const G=[
+['Reference',[['saras','SARAS file number'],['phys','Physical file number'],['efile','E-file number'],['date','Notice date','month','2026-12']]],
+['Addressee',[['company','Company name'],['addr','Address line 1'],['place','Place'],['city','City'],['district','District'],['state','State',['Kerala','Delhi','Maharashtra','Tamil Nadu','Karnataka','Gujarat','Haryana','West Bengal','Telangana','Uttar Pradesh']],['pin','PIN']]],
+['Subject and assessment',[['dtype','Document type',['Show Cause cum Demand Notice','Demand Notice','Revised Demand Notice','Revised Show Cause cum Demand Notice']],['atype','Type of assessment',['Annual','Provisional','Final','Revised']],['fy','Financial year',years,'2025-26'],['ltype','License type',['UL Access','UASL','CMTS','UL (VNO)','ISP','NLD','ILD']],['lsa','License service area',['Kerala']],['basis','Basis of assessment',['Audited Statement of Revenue and License Fee submitted by the Licensee','Finalisation of AGR by the LFA Wing of DoT']],['points','Other facts considered (one per line, from point ii)','area','']]],
+['Assessments and rates (%)',[['stype','Spectrum type','text','GSM ACCESS']]],
+['Amounts (Rs.)',[['upd','Interest calculated up to','date','2026-12-31'],['a3','SUC dues (CCA, undisputed + disputed)'],['b3','SUC paid (CCA)'],['d3','Interest (CCA)'],['a4','SUC dues (Licensee, undisputed)'],['b4','SUC paid (Licensee)'],['d4','Interest (Licensee)']]],
+['Signatory',[['sign','Designation',['Jt. CCA/Dy.CCA','Jt. CCA','Dy. CCA']]]]];
+$('#f').innerHTML=G.map(([t,a],i)=>`<details ${i<2?'open':''}><summary>${t}</summary><div class="bd ${i>2&&i<5?'two':''}">`+a.map(([k,l,t='text',v=''])=>`<label>${l}`+(Array.isArray(t)?`<select name="${k}">${t.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`:t=='area'?`<textarea name="${k}" rows="5">${v}</textarea>`:`<input name="${k}" type="${t}" value="${v}">`)+'</label>').join('')+'</div></details>').join('');
+const L={};G.forEach(g=>g[1].forEach(a=>L[a[0]]=a[1]));Object.assign(L,{dm:'MMM YYYY',last:'Last date',t3:'Total',w3:'in words',t4:'Total',w4:'in words',a3:'SUC dues',b3:'SUC paid',c3:'Principal',d3:'Interest',a4:'SUC dues',b4:'SUC paid',c4:'Principal',d4:'Interest',sd:'Notice date',lastd:'Last date',rk1:'Rate Q1',rk2:'Rate Q2',rk3:'Rate Q3',rk4:'Rate Q4'});
+const th=a=>'<tr>'+a.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+const tr=(a,f=1)=>'<tr>'+a.map((x,i)=>`<td${i>=f?' class="n"':''}>${x}</td>`).join('')+'</tr>';
+const sum=n=>`<li>Total Spectrum Usage Charges assessed for {tech} Spectrum (${n==3?'Undisputed + Disputed':'Undisputed'}) for F.Y. {fy} including Interest calculated up to {last} is Rs. {t${n}}/- (Rupees {w${n}} Only/-) and the details are given hereunder:<table>${th(['Technology','SUC Dues','SUC Paid','Principal Dues','Interest Dues','Total SUC Outstanding for {tech} Spectrum.'])}${tr(['{tech}',`{a${n}}`,`{b${n}}`,`{c${n}}`,`{d${n}}`,`{t${n}}`])}</table></li>`;
+const tpl=(m,pn=m=='both'?9:7)=>`<div class="em" style="text-align:center"><img src="data:image/png;base64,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" width="56"></div>
+<h3>Government of India<br>Ministry of Communications<br>Department of Telecommunications<br>Office of Controller of Communication Accounts, Kerala Circle<br>Vth Floor, Door Sanchar Bhawan, Thiruvananthapuram, Kerala – 695033</h3>
+<table class="x"><tr><td style="text-align:left">Ref. No:- {saras} | {phys} | E-File No: {efile}</td><td style="text-align:right;width:120px">Date: {dm}</td></tr></table>
+<p style="text-align:left">To,<br>M/s {company}<br>{addr}, {place}<br>{city}, {district},<br>{state} – {pin}</p>
+<p>Sub: - {dtype} for {atype} Assessment of Spectrum Usage Charges for F.Y. {fy} in respect of M/s {company} License Type-{ltype} for {lsa} on {subon}</p>
+<ol><li>Assessment of Spectrum usage charges for F.Y. {fy} in respect of {lsa} License Service Area for {tech} Spectrum has been done by the competent authority subject to final outcome of issues in Para-${pn} of this Demand Notice.</li>
+<li>The following facts have been considered while Calculating/ Assessing the Spectrum Usage Charges.<ol type="i" id="pts"></ol></li>
+<li>Quantum of Spectrum and Applicable Rate (Subject to final order of the Court of Law if any) are as under.<table id="rt"></table></li>
+${m!='lic'?sum(3):''}${m!='cca'?sum(4):''}
+${m=='both'?`<li>SUC Dues bifurcation as on {last} is as below.<table>${th(['Technology','Principal Dues','Interest Dues','Total SUC Outstanding for {tech} Spectrum.'])}${tr(['Revised Amount<br>Without Dispute','{c4}','{d4}','{t4}'])}${tr(['Due Amount under litigation','{k3}','{k4}','{k5}'])}${tr(['Total SUC Dues<br>(As per CCA, Kerala)','{c3}','{d3}','{t3}'])}</table></li>`:''}
+<li>This Show Cause cum Demand Notice issued for SUC assessment is in Supersession of demand notices issued earlier for respective FY.</li>
+<li>Statement showing the calculation of Spectrum Usage Charges (As per CCA, Kerala) may be accessed in the SARAS portal.</li>
+<li>Spectrum Usage Charges Assessment carried out by the competent authority is further Subject to:<ol type="i">
+<li>Final Judgement of Hon'ble SCI in Civil Appeal No.8332 of 2019 pertaining to the rate for Back Haul (MWA and MWB) prescribed vide DoT order No. J-14025/200(11)/06 NT dated 3rd November 2006</li>
+<li>Final Judgement of Hon'ble SCI in Appeal pertaining to the rate of Main Radio Spectrum prescribed vide DoT order No. P-11014/18/2008-PP dated 25 February 2010.</li>
+<li>Finalized AGR for F.Y. {fy} received from LFA Wing of DOT H.Q which is subject to change in case AGR is changed by LFA Wing subsequently.</li>
+<li>Revision due to Departmental assessments, CAG Audits, Special Audits, any other Court cases etc., and is further subject to general E &amp; O.E., clause (Errors and Omission Exempted) with consequent interest, if applicable.</li>
+<li>Any other relevant orders of the competent authority in terms of License Agreement.</li>
+<li>This SUC SCDN is subject to the outcome of the cases with case no <b>TP 32/2024, TP 30/2019, TP 28/2016 and CA No. 8232/2019</b> pending in Hon'ble TDSAT and Hon'ble Supreme Court of India respectively.</li>
+<li>It is clearly specified that the competent authority reserves the right to further modify the demand made herein, in accordance with final judgement / order on issues listed in Para-${pn}.</li></ol></li>
+<li>This notice is in accordance with the judgement of the Hon'ble Supreme Court in CA No.6328 6399 of 2015 and other CAs/LAs (AGR case) pronounced on 24.10.2019.</li>
+<li>The dues communicated vide this demand notice for the FYs are not included in AGR dues crystallized by Hon'ble Supreme Court in its judgement dated 20.07.2020</li>
+<li>Finalized AGR for F.Y. {fy} received from LFA Wing of DOT H.Q which is subject to change in case AGR is changed by LFA Wing subsequently.</li>
+<li>It is intimated that this annual assessment and resultant Show Cause cum Demand Notice is issued as per relevant provisions of License Agreement and relevant guidelines</li></ol>
+<p>"In case you are not satisfied with the Assessment of Spectrum Usage Charges for F. Y. {fy}, for {company}, you may submit your representation, along with supporting documents, to this office within 30 days of receipt of this Demand Notice, failing which, it would be presumed that company has nothing to say in this regard."</p>
+<p>This issues with the approval of CCA, Kerala</p><p style="text-align:right"><br><br>{sign}<br>CCA, Kerala</p>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),num=s=>parseFloat(String(s).replace(/[^\d.-]/g,''))||0,fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2});
+function words(n){const o='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '),t='- - Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
+const w=n=>n<20?o[n]:n<100?t[n/10|0]+(n%10?' '+o[n%10]:''):n<1000?o[n/100|0]+' Hundred'+(n%100?' '+w(n%100):''):n<1e5?w(n/1000|0)+' Thousand'+(n%1000?' '+w(n%1000):''):n<1e7?w(n/1e5|0)+' Lakh'+(n%1e5?' '+w(n%1e5):''):w(Math.floor(n/1e7))+' Crore'+(n%1e7?' '+w(n%1e7):'');
+const r=Math.floor(Math.abs(n)),p=Math.round((Math.abs(n)-r)*100);return(n<0?'Minus ':'')+w(r)+(p?' and '+w(p)+' Paise':'')}
+function values(){const v=Object.fromEntries(new FormData($('#f')));v.tech=cur;v.subon=v.basis=='Finalisation of AGR by the LFA Wing of DoT'?'finalization of AGR by LFA Wing':'AGR as per the Audited SoR submitted by Licensee';
+if(v.date){const[y,m]=v.date.split('-');v.dm=new Date(y,m-1).toLocaleString('en-GB',{month:'short'})+' '+y}
+v.lastd=v.upd?v.upd.split('-').reverse().join('-'):'';v.sd=v.sdate?v.sdate.split('-').reverse().join('.'):'';[0,1,2,3].forEach(q=>v['rk'+(q+1)]=S[cur].as[0].r[q]||'');
+v.last=v.upd?v.upd.split('-').reverse().join('.'):'';
+const c={};for(const n of[3,4]){const has=v['a'+n]||v['b'+n]||v['d'+n];if(!has)continue;c['c'+n]=num(v['a'+n])-num(v['b'+n]);c['d'+n]=num(v['d'+n]);c['t'+n]=c['c'+n]+c['d'+n];v['w'+n]=words(Math.round(c['t'+n]*100)/100);for(const k of['a','b'])v[k+n]=fmt(num(v[k+n]))}
+if('t3' in c&&'t4' in c){c.k3=c.c3-c.c4;c.k4=c.d3-c.d4;c.k5=c.k3+c.k4}
+for(const k in c)v[k]=fmt(c[k]);return v}
+let pts,rsig,cur,vw='t';
+
+function update(){const v=values();$$('#doc .f').forEach(s=>{const x=v[s.dataset.k]||'';if(s.dataset.v===x)return;s.dataset.v=x;s.innerHTML=esc(x||'<'+(L[s.dataset.k]||s.dataset.k)+'>').replace(/\n/g,'<br>');s.classList.toggle('e',!x)});
+const pk=v.basis+'\n'+v.points;if($('#pts')&&pk!==pts){pts=pk;$('#pts').innerHTML=pk.split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')}
+const s=S[cur],as=s.mode=='lic'?[s.as[1]]:s.mode=='cca'?[s.as[0]]:s.as,sig=JSON.stringify([as,v.stype]);if($('#rt')&&sig!==rsig){rsig=sig;const blank=(x,l)=>x?esc(x):`<span class="e">&lt;${l}&gt;</span>`;
+$('#rt').innerHTML=th(['Spectrum Type','Quarter',...as.map(a=>'Spectrum Rate<br>As per '+blank(a.n,'Assessment'))])+[0,1,2,3].map(q=>'<tr>'+(q?'':`<td rowspan="4" style="text-align:center">${blank(v.stype,'Spectrum type')}</td>`)+`<td style="text-align:center">${q+1}</td>`+as.map(a=>`<td class="n">${blank(a.r[q],'Rate Q'+(q+1))}</td>`).join('')+'</tr>').join('')}}
+function render(){$('#doc').innerHTML=tpl(S[cur].mode).replace(/\{(\w+)\}/g,'<span class="f" data-k="$1"></span>');pts=rsig=null;edit(false);update();fit()}
+function edit(on){$('#doc').contentEditable=on;$('#be').textContent=on?'Done editing':'Edit preview'}
+const FONTS={'Aptos Serif':"'Aptos Serif',Georgia,serif",'Aptos Display':"'Aptos Display',Aptos,sans-serif",Arial:'Arial,sans-serif','Comic Sans MS':"'Comic Sans MS',cursive",'Courier New':"'Courier New',monospace",Georgia:'Georgia,serif','Lucida Sans Unicode':"'Lucida Sans Unicode',sans-serif",Tahoma:'Tahoma,sans-serif','Times New Roman':"'Times New Roman',serif",'Trebuchet MS':"'Trebuchet MS',sans-serif",Verdana:'Verdana,sans-serif',Calibri:'Calibri,Carlito,sans-serif',Typewriter:"'American Typewriter','Courier New',monospace"},PAPER={A4:[794,595,842],Letter:[816,612,792],Legal:[816,612,1008]};
+const ff=()=>FONTS[$('#font').value],pg=()=>PAPER[$('#paper').value];
+function fit(){const w=$('#p').clientWidth;if(w)$('#doc').style.zoom=Math.min(1,(w-32)/pg()[0])}
+const pageCss=document.head.appendChild(document.createElement('style'));
+function setup(){$('#doc').style.fontFamily=ff();$('#doc').style.width=pg()[0]+'px';pageCss.textContent=`@page{size:${$('#paper').value};margin:12.7mm}@media print{#doc{width:auto!important}}`;fit()}
+$('#font').onchange=$('#paper').onchange=setup;setup();new ResizeObserver(fit).observe($('#p'));
+const S={},PER=['saras','phys','efile','dtype','atype','basis','points','stype','upd','a3','b3','d3','a4','b4','d4'];
+const el=n=>$(`#f [name="${n}"]`),D=Object.fromEntries(PER.map(k=>[k,el(k).value]));
+let list=['GSM Access','GSM MWA','GSM MWB','E-Band','CDMA','BWA','LTE'],active=['GSM Access'],other=false;
+$('[name=stype]').closest('details').insertAdjacentHTML('beforeend','<div id="rates" style="grid-column:1/-1"></div>');
+function rates(){const s=S[cur],sh=s.mode=='lic'?[1]:s.mode=='cca'?[0]:[0,1],q=v=>esc(v||'').replace(/"/g,'&quot;');
+$('#rates').innerHTML=`<label>Assessments carried out<select id="am"><option value="both">As per CCA, Kerala and As per Licensee</option><option value="cca">As per CCA, Kerala only</option><option value="lic">As per Licensee only</option></select></label><table><tr><th></th>${sh.map(i=>`<th>As per ${s.as[i].n}</th>`).join('')}</tr>${[0,1,2,3].map(r=>`<tr><th>Q${r+1}</th>${sh.map(i=>`<td><input data-i="${i}" data-q="${r}" value="${q(s.as[i].r[r])}"></td>`).join('')}</tr>`).join('')}</table>`;$('#am').value=s.mode}
+$('#rates').oninput=e=>{const t=e.target;if(t.dataset.q)S[cur].as[t.dataset.i].r[t.dataset.q]=t.value};
+$('#rates').onchange=e=>{if(e.target.id=='am'){S[cur].mode=e.target.value;rates();render();modeUI();toast('Notice layout updated for this assessment')}};
+function modeUI(){const m=S[cur].mode;[['a3','b3','d3'],['a4','b4','d4']].forEach((g,i)=>g.forEach(k=>el(k).closest('label').hidden=i?m=='cca':m=='lic'))}
+function keep(){if(!cur)return;S[cur].f=Object.fromEntries(PER.map(k=>[k,el(k).value]));S[cur].h[vw]={html:$('#doc').innerHTML,pts,rsig}}
+function sw(t){keep();const prev=S[cur];cur=t;
+if(!S[t]){const f={...D};if(prev)for(const k of['dtype','atype','basis','points','upd'])f[k]=prev.f[k];f.stype=t.toUpperCase();
+S[t]={f,h:{},mode:prev?prev.mode:'both',as:['CCA, Kerala','Licensee'].map(n=>({n,r:[]}))}}
+const s=S[t];PER.forEach(k=>el(k).value=s.f[k]);rates();modeUI();
+const c=s.h[vw];if(c){$('#doc').innerHTML=c.html;pts=c.pts;rsig=c.rsig;edit(false);update();fit()}else render();bar()}
+function bar(){$('#tabs').innerHTML='';active.forEach(t=>{const b=document.createElement('button');b.textContent=t+' notice';b.className=t==cur?'tab on':'tab';b.onclick=()=>sw(t);$('#tabs').append(b)});{const m=document.createElement('button');m.className='tab ghost';m.textContent='+ Technologies';m.onclick=()=>openD('t');$('#tabs').append(m)}
+$('#chk').innerHTML='';list.forEach(t=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=active.includes(t);
+c.onchange=()=>{if(c.checked){active=list.filter(x=>x==t||active.includes(x));sw(t)}else if(active.length>1){active=active.filter(x=>x!=t);t==cur?sw(active[0]):bar()}else{c.checked=true;toast('Keep at least one technology')}};
+l.append(c,' '+t);$('#chk').append(l)});const o=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.checked=other;x.onchange=()=>{other=x.checked;$('#nt').hidden=$('#add').hidden=!other;if(other)$('#nt').focus()};o.append(x,' Other');$('#chk').append(o)}
+$('#nt').onkeydown=e=>{if(e.key=='Enter')$('#add').click()};
+$('#add').onclick=()=>{const t=$('#nt').value.trim().replace(/[<>&"]/g,'');if(!t)return toast('Type a technology name');if(!list.includes(t))list.push(t);if(!active.includes(t))active.push(t);$('#nt').value='';other=false;$('#nt').hidden=$('#add').hidden=true;sw(t)};
+$('#view').onchange=e=>$('#doc').classList.toggle('simple',e.target.value=='s');
+function all(){const was=cur,out=active.map(t=>{sw(t);return $('#doc').innerHTML});sw(was);return out}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',1500)};
+$('#f').oninput=update;$('#doc').ondblclick=()=>{edit(true);$('#doc').focus()};
+$('#be').onclick=()=>edit($('#doc').contentEditable!='true');$('#br').onclick=()=>{if(confirm('Discard manual edits to the preview?'))render()};
+$('#bp').onclick=()=>{edit(false);print()};onresize=fit;
+function word(docs,name){const d=document.createElement('div');d.innerHTML=docs.join('<br clear="all" style="page-break-before:always">');d.querySelectorAll('img').forEach(i=>i.src='emblem.png');if($('#doc').classList.contains('simple'))d.querySelectorAll('.em').forEach(e=>e.remove());
+const html=`<html><head><meta charset="utf-8"><style>@page S{size:${pg()[1]}pt ${pg()[2]}pt;margin:36pt}div.S{page:S}body{font-size:11pt;font-family:${ff()};text-align:justify}h3{text-align:center;font-size:11pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:2pt 4pt}th{background:#f2f2f2;text-align:center}td.n{text-align:right}table.x td{border:0}</style></head><body><div class="S">${d.innerHTML}</div></body></html>`;
+const b='--B',m=`MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="B"\r\n\r\n${b}\r\nContent-Location: file:///C:/n/notice.htm\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: 8bit\r\n\r\n${html}\r\n${b}\r\nContent-Location: file:///C:/n/emblem.png\r\nContent-Type: image/png\r\nContent-Transfer-Encoding: base64\r\n\r\n${$('#doc img').src.split(',')[1]}\r\n${b}--`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'application/msword'}));a.download=`SUC_${values().company||'Notice'}_${name}_${values().fy}.doc`;a.click()}
+$('#bw').onclick=()=>word([$('#doc').innerHTML],cur);$('#aw').onclick=()=>word(all(),'All');
+$('#ap').onclick=()=>{const docs=all(),own=$('#doc').innerHTML;edit(false);$('#doc').innerHTML=docs.join('<div class="br"></div>');onafterprint=()=>{$('#doc').innerHTML=own;onafterprint=null};print()};
+/* Website export: flatten lists to simple numbered/bulleted divs and retain only basic HTML */
+function romanNumber(n){
+  if(n<=0||n>=4000)return String(n);
+  const vals=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+  let out='';for(const [v,s] of vals)while(n>=v){out+=s;n-=v}return out;
+}
+function alphaNumber(n){
+  if(n<=0)return String(n);
+  let out='';while(n>0){n--;out=String.fromCharCode(65+n%26)+out;n=Math.floor(n/26)}return out;
+}
+function listMarker(list,value){
+  if(list.tagName.toLowerCase()==='ul')return '•';
+  const type=list.getAttribute('type')||'1';
+  if(type==='i')return romanNumber(value).toLowerCase()+'.';
+  if(type==='I')return romanNumber(value)+'.';
+  if(type==='a')return alphaNumber(value).toLowerCase()+'.';
+  if(type==='A')return alphaNumber(value)+'.';
+  return value+'.';
+}
+function isNumericTableCell(n){
+  let value=(n.textContent||'').normalize('NFKC').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+  if(!value)return false;
+  /* Numeric-only cells include Indian comma grouping, decimals, negatives,
+     percentages and common rupee/currency notation. */
+  return /^(?:(?:₹|[$€£]|Rs\.?|INR)\s*)?(?:\(\s*[+\-−]?\s*\d[\d,]*(?:\.\d+)?\s*\)|[+\-−]?\s*\d[\d,]*(?:\.\d+)?)(?:\s*(?:%|\/-))?$/iu.test(value);
+}
+function safeCssLength(value){
+  const v=String(value||'').trim();
+  return /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|pt|em|rem|%)$/i.test(v)?v:'';
+}
+function boldAmountInWords(html){
+  /* Covers amounts with or without the traditional /- suffix. */
+  return html.replace(/(Rs\.?\s*(?:₹\s*)?[-−+]?\s*\d[\d,]*(?:\.\d+)?(?:\s*\/-?)?\s*\(\s*Rupees\b[^)]*\))/giu,'<strong>$1</strong>');
+}
+function clean(n,depth=0){
+  if(n.nodeType===3)return n.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(n.nodeType!==1)return '';
+  const t=n.tagName.toLowerCase(),kids=()=>[...n.childNodes].map(x=>{
+    const html=clean(x,depth);
+    /* Tables are block content: add a visible separator even if the portal strips CSS margins. */
+    return x.nodeType===1 && x.tagName.toLowerCase()==='table' ? `<br />${html}<br />` : html;
+  }).join('');
+  if(t==='img'||t==='style'||t==='script'||n.classList.contains('em'))return '';
+  if(t==='br')return '<br />';
+
+  /* Flatten lists into simple divs so the receiving portal need not support
+     nested ol/li structures. Keep the nesting indentation. */
+  if(t==='ol'||t==='ul'){
+    const items=[...n.children].filter(x=>x.tagName.toLowerCase()==='li');
+    const reversed=n.hasAttribute('reversed');
+    const startAttr=parseInt(n.getAttribute('start'),10);
+    const initial=Number.isFinite(startAttr)?startAttr:(reversed?items.length:1);
+    return items.map((li,i)=>{
+      const ownValue=li.hasAttribute('value')?parseInt(li.getAttribute('value'),10):NaN;
+      const value=Number.isFinite(ownValue)?ownValue:initial+(reversed?-i:i);
+      const body=boldAmountInWords([...li.childNodes].map(x=>clean(x,depth+1)).join(''));
+      const indent=depth?`margin-left:${depth*20}px;`:'';
+      return `<div style="text-align:justify;${indent}">${listMarker(n,value)} ${body}</div>\n`;
+    }).join('');
+  }
+  /* An orphaned li should never leak a list tag into the website HTML. */
+  if(t==='li')return kids();
+  if(!/^(p|div|table|tbody|thead|tfoot|tr|td|th|b|strong|i|em|u|h3)$/.test(t))return kids();
+
+  let a='';
+  if(t==='table'){
+    const borderAttr=(n.getAttribute('border')||'').trim();
+    const st=n.style||{};
+    const noBorderValue=value=>/\bnone\b/i.test(String(value||''))||/(?:^|\s)0(?:px|pt|em|rem)?(?:\s|$)/i.test(String(value||''));
+    const globalNoBorder=noBorderValue(st.border)||noBorderValue(st.borderWidth)||String(st.borderStyle||'').toLowerCase()==='none';
+    const sides=['Top','Right','Bottom','Left'];
+    const everySideNoBorder=sides.every(side=>{
+      const style=String(st['border'+side+'Style']||'').toLowerCase();
+      const width=String(st['border'+side+'Width']||'');
+      const shorthand=st['border'+side]||'';
+      return style==='none'||noBorderValue(width)||noBorderValue(shorthand);
+    });
+    const hasExplicitVisibleBorder=[st.border,st.borderWidth,st.borderTop,st.borderRight,st.borderBottom,st.borderLeft]
+      .some(value=>!!String(value||'').trim()&&!noBorderValue(value));
+    const borderless=n.classList.contains('x')||(!hasExplicitVisibleBorder&&(borderAttr==='0'||globalNoBorder||everySideNoBorder));
+    const borderValue=hasExplicitVisibleBorder?'1':(borderless?'0':(/^\d+$/.test(borderAttr)?borderAttr:'1'));
+    const cellpadding=/^\d+$/.test(n.getAttribute('cellpadding')||'')?n.getAttribute('cellpadding'):'4';
+    const cellspacing=/^\d+$/.test(n.getAttribute('cellspacing')||'')?n.getAttribute('cellspacing'):'0';
+    const width=safeCssLength(st.width)||(/^(?:\d+(?:\.\d+)?%|auto)$/i.test(st.width||'')?st.width:'100%');
+    /* Explicit vertical spacing survives portals that strip the source editor's CSS. */
+    a+=` border="${borderValue}" cellpadding="${cellpadding}" cellspacing="${cellspacing}" style="width:${width};border-collapse:collapse;margin:10px 0 12px 0"`;
+  }
+  for(const k of ['rowspan','colspan']){
+    if(n.hasAttribute(k)&&/^\d+$/.test(n.getAttribute(k).trim()))a+=` ${k}="${n.getAttribute(k).trim()}"`;
+  }
+
+  /* Table alignment: headers centered; numeric values right; all particulars left. */
+  const styleParts=[];
+  let governmentHeader=false;
+  if(t==='th')styleParts.push('text-align:center');
+  else if(t==='td')styleParts.push(`text-align:${isNumericTableCell(n)?'right':'left'}`);
+  else if(t==='div'||t==='p'||t==='h3'){
+    const align=(n.style.textAlign||'').toLowerCase();
+    governmentHeader=(t==='h3'||t==='p') && /government\s+of\s+india/i.test(n.textContent||'') && /department\s+of\s+telecommunications/i.test(n.textContent||'');
+    /* Some supplied notices omit alignment on the Government heading. Enforce it. */
+    if(governmentHeader){
+      styleParts.push('text-align:center');
+      a+=' align="center"';
+    }else if(/^(left|right|center|justify|start|end)$/.test(align))styleParts.push(`text-align:${align}`);
+    const marginLeft=safeCssLength(n.style.marginLeft);
+    if(marginLeft)styleParts.push(`margin-left:${marginLeft}`);
+    /* Give each numbered paragraph breathing room; keep roman sub-points tighter. */
+    if(t==='div')styleParts.push(`margin-bottom:${marginLeft?'5px':'10px'}`);
+    else if(t==='p'||t==='h3')styleParts.push('margin-bottom:10px');
+  }
+  if(styleParts.length)a+=` style="${styleParts.join(';')}"`;
+
+  const tag=t==='h3'?'p':t;
+  let body=t==='h3'?`<strong>${kids()}</strong>`:kids();
+  /* Emphasize the subject label, but leave the subject wording itself unchanged. */
+  if(t==='p')body=body.replace(/^(\s*)(Sub(?:ject)?\s*[:.])/i,'$1<strong>$2</strong>');
+  /* Bold the complete amount and its amount-in-words parenthesis in assessment text. */
+  body=boldAmountInWords(body);
+  /* Bold the reference/file-number and date cells in the notice header. */
+  if(t==='td' && /\b(?:Ref\.?\s*No|E-?File\s*No|File\s*(?:No|Number))\b/i.test(n.textContent||''))body=`<strong>${body}</strong>`;
+  else if(t==='td' && /^\s*Date\s*:/i.test(n.textContent||''))body=`<strong>${body}</strong>`;
+  /* Blank block separation helps editors that translate pasted HTML into Markdown;
+     CSS margins above provide the same spacing in normal HTML renderers. */
+  return `<${tag}${a}>${body}</${tag}>${/^(p|div|table|tr|h3)$/.test(t)?'\n\n':''}`;
+}
+// Portable .dn field-data backup. The file is plain-text JSON with a .dn extension.
+function dnSnapshot(){
+  keep();
+  const techs={};
+  for(const name of Object.keys(S)){
+    const item=S[name];
+    techs[name]={fields:{...(item.f||{})},mode:item.mode,assessments:(item.as||[]).map(a=>({name:a.n,rates:[...(a.r||[])]}))};
+  }
+  return {format:'SUC-DN',version:1,createdAt:new Date().toISOString(),current:cur,active:[...active],technologyList:[...list],fields:Object.fromEntries([...$('#f').elements].filter(e=>e.name).map(e=>[e.name,e.value])),technologies:techs};
+}
+$('#dnExport').onclick=async()=>{
+  try{
+    const data=JSON.stringify(dnSnapshot(),null,2);
+    const filename=`SUC_${(values().company||'Notice').replace(/[^a-z0-9_-]/gi,'_')}_${values().fy||'data'}.dn`;
+    const blob=new Blob([data],{type:'text/plain;charset=utf-8'});
+    if(window.showSaveFilePicker){
+      const handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description:'SUC field data',accept:{'text/plain':['.dn']}}]});
+      const writable=await handle.createWritable();await writable.write(blob);await writable.close();
+    }else{
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    toast('Field data exported as .dn');
+  }catch(err){console.error(err);toast('Could not export field data')}
+};
+$('#dnImport').onclick=()=>$('#dnFile').click();
+$('#dnFile').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    if(!data||data.format!=='SUC-DN'||data.version!==1||!data.fields||!data.technologies||typeof data.technologies!=='object')throw new Error('This is not a supported SUC .dn file');
+    const allowed=new Set(G.flatMap(g=>g[1].map(x=>x[0])));
+    for(const [key,value] of Object.entries(data.fields))if(allowed.has(key)&&el(key))el(key).value=String(value??'');
+    list=Array.isArray(data.technologyList)&&data.technologyList.length?data.technologyList.map(String):Object.keys(data.technologies);
+    for(const [name,raw] of Object.entries(data.technologies)){
+      if(!raw||typeof raw!=='object')continue;
+      S[name]={f:{...(raw.fields||{})},h:{},mode:['both','cca','lic'].includes(raw.mode)?raw.mode:'both',as:Array.isArray(raw.assessments)?raw.assessments.slice(0,2).map((a,i)=>({n:String(a.name||(['CCA, Kerala','Licensee'][i])),r:Array.isArray(a.rates)?a.rates.slice(0,4).map(String):[]})):['CCA, Kerala','Licensee'].map(n=>({n,r:[]}))};
+    }
+    active=Array.isArray(data.active)?data.active.filter(x=>S[x]):[];
+    if(!active.length)active=Object.keys(S).slice(0,1);
+    cur=S[data.current]?data.current:active[0];
+    sw(cur);bar();modeUI();update();
+    toast('Field data uploaded from .dn file');
+  }catch(err){console.error(err);alert('Unable to upload this .dn file. '+(err.message||'Please select a valid SUC field-data file.'));}
+  finally{e.target.value=''}
+};
+
+$('#bh').onclick=()=>{
+  /* No outer font wrapper: export a plain HTML fragment like the working notice. */
+  const src=[...$('#doc').childNodes].map(n=>clean(n)).join('').replace(/[\u00A0-\uFFFF]/gu,c=>`&#${c.codePointAt(0)};`);
+  const put=e=>{e.preventDefault();e.clipboardData.setData('text/plain',src);e.clipboardData.setData('text/html',src)};
+  document.addEventListener('copy',put);const ok=document.execCommand('copy');document.removeEventListener('copy',put);
+  const left=$$('#doc .f.e').length;toast(!ok?'Copy failed. Try again.':left?`Copied, but ${left} fields are still unfilled`:`Copied ${cur} notice`)
+};
+/* menu, theme, panes */
+const dr=$('#dr'),openD=g=>{dr.classList.add('open');$('#bd').classList.add('on');if(g)$('#g'+g).open=true},closeD=()=>{dr.classList.remove('open');$('#bd').classList.remove('on')};
+$('#bm').onclick=()=>openD();$('#dx').onclick=$('#bd').onclick=closeD;
+const pane=s=>{$('main').className='show-'+s;$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.s==s));fit()};
+$$('#seg button').forEach(b=>b.onclick=()=>pane(b.dataset.s));
+$$('#dr .item').forEach(b=>{if(b.id!='add')b.addEventListener('click',()=>{closeD();if(b.id=='be'||b.id=='br')pane('p')})});
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('suc-theme',t)}catch{}};let t0;try{t0=localStorage.getItem('suc-theme')}catch{}
+setTheme(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#thm').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+/* calculator */
+$('#bc').onclick=()=>$('#calc').style.display='block';$('#cx').onclick=()=>$('#calc').style.display='none';
+onkeydown=e=>{if(e.key=='Escape'){$('#cx').click();closeD()}};
+const tab=n=>{$('#c1').hidden=n!=1;$('#c2').hidden=n!=2;$('#t1').classList.toggle('pri',n==1);$('#t2').classList.toggle('pri',n==2)};$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+function calc(){const d=$('#disp'),x=d.value.replace(/,/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/(\d+\.?\d*)%/g,'($1/100)');if(!/^[\d+\-*/().\s]+$/.test(x))return toast('Enter numbers and operators only');try{const r=Function('return '+x)();if(!isFinite(r))throw 0;d.value=+r.toFixed(6)}catch{toast('Check the expression')}}
+'C ( ) ⌫ 7 8 9 ÷ 4 5 6 × 1 2 3 - 0 . % + ='.split(' ').forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k=='=')b.style.gridColumn='span 4';b.onclick=()=>{const d=$('#disp');if(k=='C')d.value='';else if(k=='⌫')d.value=d.value.slice(0,-1);else if(k=='=')calc();else d.value+=k};$('#keys').append(b)});
+$('#disp').onkeydown=e=>{if(e.key=='Enter')calc()};
+const cell=(r,c,ro)=>`<td><input data-r="${r}" data-c="${c}" inputmode="decimal" ${ro||c==4?'readonly':''}></td>`,cells=r=>[0,1,2,3,4].map(c=>cell(r,c,r==6)).join('');
+function grid(){const u=new Date($('#upto').value||'2026-09-30').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+if(!$('#g').rows.length){$('#g').innerHTML='<tr><th colspan="3">Spectrum Type</th><th>Main Spectrum</th><th>MWA</th><th>MWB</th><th>E-BAND</th><th>Total</th></tr>'+[['SUC Due Payable',''],['SUC Due Paid',''],['Net Principal Due','A'],['Penalty','B']].map(([n,l],r)=>`<tr><td colspan="2">${n}</td><th>${l}</th>${cells(r)}</tr>`).join('')+`<tr><td rowspan="2" class="ti"></td><td>Interest on Principal</td><th>A1</th>${cells(4)}</tr><tr><td>Interest on Penalty</td><th>B1</th>${cells(5)}</tr><tr><th colspan="2" class="td"></th><th>C=<br>A+B+A1+B1</th>${cells(6)}</tr>`}
+$('.ti').textContent='Total Interest upto '+u;$('.td').textContent='Total Dues upto '+u}
+const at=(r,c)=>$(`#g [data-r="${r}"][data-c="${c}"]`),show=n=>n?fmt(n):'-';
+function gsum(){for(let c=0;c<4;c++){const p=at(0,c).value,q=at(1,c).value;if(p||q){at(2,c).value=fmt(num(p)-num(q));at(2,c).dataset.auto=1}else if(at(2,c).dataset.auto){at(2,c).value='';delete at(2,c).dataset.auto}
+at(6,c).value=show([2,3,4,5].reduce((s,r)=>s+num(at(r,c).value),0))}
+for(let r=0;r<7;r++)at(r,4).value=show([0,1,2,3].reduce((s,c)=>s+num(at(r,c).value),0))}
+grid();gsum();$('#upto').onchange=grid;$('#g').oninput=gsum;
+$('#g').onpaste=e=>{const t=e.target;if(!t.dataset.r)return;e.preventDefault();e.clipboardData.getData('text').replace(/\r?\n$/,'').split(/\r?\n/).forEach((line,i)=>{let a=line.split('\t');let k=-1;a.forEach((x,n)=>{if(/[a-z]/i.test(x))k=n});if(k>=0)a=a.slice(a.length>=7?Math.max(k+1,3):k+1);a.forEach((x,j)=>{const el=at(+t.dataset.r+i,+t.dataset.c+j);if(el&&!el.readOnly&&+t.dataset.c+j<4)el.value=x.trim()=='-'?'':x.trim()})});gsum()};
+$('#g').oncontextmenu=e=>{const i=e.target.closest('td,th')?.querySelector('input');if(!i)return;e.preventDefault();const v=i.value=='-'?'0':i.value.replace(/,/g,'');const old=()=>{const x=document.createElement('textarea');x.value=v;document.body.append(x);x.select();document.execCommand('copy');x.remove()};navigator.clipboard?navigator.clipboard.writeText(v).catch(old):old();toast('Copied '+(v||'empty cell'))};
+$('#clr').onclick=()=>{$$('#g input').forEach(i=>i.value='');gsum()};
+onbeforeunload=()=>$('[name=company]').value?true:undefined;
+sw('GSM Access');
+</script></body></html>
