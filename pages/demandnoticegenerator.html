@@ -34,7 +34,7 @@ input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;
 #doc[contenteditable=true]{outline:3px solid var(--acc)}
 #doc h3{text-align:center;font-size:14px;margin:4px 0 18px;line-height:1.6}
 #doc table{border-collapse:collapse;width:100%;margin:10px 0}#doc td,#doc th{border:1px solid #000;padding:3px 6px;vertical-align:middle}#doc th{background:#f2f2f2;text-align:center}#doc td.n{text-align:right}
-#doc table.x td{border:0;padding:0}#doc li{margin:5px 0}.e{background:#ffe38a;border-radius:2px}
+#doc table.x td{border:0;padding:0}#doc{--pm:1;--ps:0}#doc p{margin:0 0 calc(var(--pm)*1.4em)}#doc li{margin:0 0 calc(var(--pm)*1.4em)}#doc li li{margin:0 0 calc(var(--ps)*1.4em)}.e{background:#ffe38a;border-radius:2px}
 #doc.simple{padding:32px;font-size:13px}#doc.simple .em{display:none}#doc.simple h3{font-weight:400}#doc.simple th{background:none}
 #calc{position:fixed;right:16px;bottom:16px;width:min(760px,calc(100vw - 24px));max-height:85dvh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:12px;display:none;z-index:15}
 #calc .ct{display:flex;gap:6px;margin-bottom:10px}#c2{overflow-x:auto}#calc table{border-collapse:collapse;width:100%;min-width:640px}
@@ -42,6 +42,7 @@ input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;
 #keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px}#keys button{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 #disp{max-width:320px;margin-bottom:8px;text-align:right;font-size:22px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;display:none;z-index:30;box-shadow:var(--sh)}
+.stp{display:flex;gap:6px;align-items:center}.stp button{width:36px;padding:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700}.stp input{text-align:center;width:60px!important}.hint{font-size:12px;color:var(--mute);margin:2px 0 8px}
 [hidden]{display:none!important}
 @media(max-width:900px){#seg{display:flex}main{grid-template-columns:minmax(0,1fr)}main.show-f #p,main.show-p #f{display:none}.brand small{display:none}.top{flex-wrap:wrap;gap:8px}#tabs{order:3;flex-basis:100%}#f{border-right:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -54,7 +55,11 @@ input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;
 <aside id="dr" aria-label="Menu"><div class="dh"><b>Menu</b><button id="dx" class="btn">Close</button></div>
 <details class="grp" open><summary>Preview</summary><div class="in"><label>View<select id="view"><option value="t">Detailed (template)</option><option value="s">Simple (website)</option></select></label><button id="be" class="item">Edit preview</button><button id="br" class="item">Reset preview</button></div></details>
 <details class="grp" open><summary>Export</summary><div class="in"><button id="bp" class="item">Save as PDF</button><button id="bw" class="item">Download DOC</button><button id="bh" class="item">Copy HTML for website</button><button id="ap" class="item">All notices as PDF</button><button id="aw" class="item">All notices as DOC</button><button id="dnExport" class="item">Export field data (.dn)</button><button id="dnImport" class="item">Upload field data (.dn)</button><input id="dnFile" type="file" accept=".dn,text/plain,application/json" hidden></div></details>
-<details class="grp"><summary>Page setup</summary><div class="in"><label>Font<select id="font"><option>Aptos Serif</option><option>Aptos Display</option><option>Arial</option><option>Comic Sans MS</option><option>Courier New</option><option>Georgia</option><option>Lucida Sans Unicode</option><option>Tahoma</option><option>Times New Roman</option><option>Trebuchet MS</option><option>Verdana</option><option>Calibri</option><option>Typewriter</option></select></label><label>Paper<select id="paper"><option>A4</option><option>Letter</option><option>Legal</option></select></label></div></details>
+<details class="grp"><summary>Page setup</summary><div class="in"><label>Font<select id="font"><option>Aptos Serif</option><option>Aptos Display</option><option>Arial</option><option>Comic Sans MS</option><option>Courier New</option><option>Georgia</option><option>Lucida Sans Unicode</option><option>Tahoma</option><option>Times New Roman</option><option>Trebuchet MS</option><option>Verdana</option><option>Calibri</option><option>Typewriter</option></select></label><label>Paper<select id="paper"><option>A4</option><option>Letter</option><option>Legal</option></select></label>
+<label>Space between paragraphs (blank lines)<div class="stp"><button type="button" data-k="m" data-d="-1" aria-label="Decrease paragraph spacing">−</button><input id="psmv" readonly><button type="button" data-k="m" data-d="1" aria-label="Increase paragraph spacing">+</button></div></label>
+<label>Space between sub-points (i, ii, iii…)<div class="stp"><button type="button" data-k="s" data-d="-1" aria-label="Decrease sub-point spacing">−</button><input id="pssv" readonly><button type="button" data-k="s" data-d="1" aria-label="Increase sub-point spacing">+</button></div></label>
+<label>Blank-line method for website copy<select id="psmode"><option value="b">Line break (&lt;br&gt;)</option><option value="p">Empty paragraph (&amp;nbsp;)</option></select></label>
+<div class="hint">If the website ignores the spacing, switch to “Empty paragraph”.</div></div></details>
 <details class="grp" id="gt"><summary>Technologies</summary><div class="in"><div id="chk"></div><input id="nt" placeholder="Enter technology name" hidden><button id="add" class="item" hidden style="margin-top:8px">Add technology</button></div></details></aside>
 <div id="calc"><div class="ct"><button id="t1" class="btn pri">Regular</button><button id="t2" class="btn">SUC dues</button><button id="cx" class="btn" style="margin-left:auto">✕ Close</button></div>
 <div id="c1"><input id="disp" placeholder="0"><div id="keys"></div></div>
@@ -126,6 +131,11 @@ function fit(){const w=$('#p').clientWidth;if(w)$('#doc').style.zoom=Math.min(1,
 const pageCss=document.head.appendChild(document.createElement('style'));
 function setup(){$('#doc').style.fontFamily=ff();$('#doc').style.width=pg()[0]+'px';pageCss.textContent=`@page{size:${$('#paper').value};margin:12.7mm}@media print{#doc{width:auto!important}}`;fit()}
 $('#font').onchange=$('#paper').onchange=setup;setup();new ResizeObserver(fit).observe($('#p'));
+const PS={m:1,s:0};
+function spaceUI(){$('#psmv').value=PS.m;$('#pssv').value=PS.s;const d=$('#doc');d.style.setProperty('--pm',PS.m);d.style.setProperty('--ps',PS.s)}
+$$('.stp button').forEach(b=>b.onclick=()=>{PS[b.dataset.k]=Math.max(0,Math.min(6,PS[b.dataset.k]+(+b.dataset.d)));spaceUI()});
+const spacer=k=>{const n=PS[k];if(!n)return '';return $('#psmode').value=='p'?'<p align="left">&nbsp;</p>\n'.repeat(n):'<br />'.repeat(n)+'\n'};
+spaceUI();
 const S={},PER=['saras','phys','efile','dtype','atype','basis','points','stype','upd','a3','b3','d3','a4','b4','d4'];
 const el=n=>$(`#f [name="${n}"]`),D=Object.fromEntries(PER.map(k=>[k,el(k).value]));
 let list=['GSM Access','GSM MWA','GSM MWB','E-Band','CDMA','BWA','LTE'],active=['GSM Access'],other=false;
@@ -154,7 +164,7 @@ $('#f').oninput=update;$('#doc').ondblclick=()=>{edit(true);$('#doc').focus()};
 $('#be').onclick=()=>edit($('#doc').contentEditable!='true');$('#br').onclick=()=>{if(confirm('Discard manual edits to the preview?'))render()};
 $('#bp').onclick=()=>{edit(false);print()};onresize=fit;
 function word(docs,name){const d=document.createElement('div');d.innerHTML=docs.join('<br clear="all" style="page-break-before:always">');d.querySelectorAll('img').forEach(i=>i.src='emblem.png');if($('#doc').classList.contains('simple'))d.querySelectorAll('.em').forEach(e=>e.remove());
-const html=`<html><head><meta charset="utf-8"><style>@page S{size:${pg()[1]}pt ${pg()[2]}pt;margin:36pt}div.S{page:S}body{font-size:11pt;font-family:${ff()};text-align:justify}h3{text-align:center;font-size:11pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:2pt 4pt}th{background:#f2f2f2;text-align:center}td.n{text-align:right}table.x td{border:0}</style></head><body><div class="S">${d.innerHTML}</div></body></html>`;
+const html=`<html><head><meta charset="utf-8"><style>@page S{size:${pg()[1]}pt ${pg()[2]}pt;margin:36pt}div.S{page:S}body{font-size:11pt;font-family:${ff()};text-align:justify}h3{text-align:center;font-size:11pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:2pt 4pt}th{background:#f2f2f2;text-align:center}td.n{text-align:right}table.x td{border:0}p{margin:0 0 ${PS.m*15}pt}li{margin:0 0 ${PS.m*15}pt}li li{margin:0 0 ${PS.s*15}pt}</style></head><body><div class="S">${d.innerHTML}</div></body></html>`;
 const b='--B',m=`MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="B"\r\n\r\n${b}\r\nContent-Location: file:///C:/n/notice.htm\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: 8bit\r\n\r\n${html}\r\n${b}\r\nContent-Location: file:///C:/n/emblem.png\r\nContent-Type: image/png\r\nContent-Transfer-Encoding: base64\r\n\r\n${$('#doc img').src.split(',')[1]}\r\n${b}--`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'application/msword'}));a.download=`SUC_${values().company||'Notice'}_${name}_${values().fy}.doc`;a.click()}
 $('#bw').onclick=()=>word([$('#doc').innerHTML],cur);$('#aw').onclick=()=>word(all(),'All');
@@ -212,11 +222,12 @@ function clean(n,depth=0){
     const startAttr=parseInt(n.getAttribute('start'),10);
     const initial=Number.isFinite(startAttr)?startAttr:(reversed?items.length:1);
     return items.map((li,i)=>{
+      const sp=(depth===0||i<items.length-1)?spacer(depth?'s':'m'):'';
       const ownValue=li.hasAttribute('value')?parseInt(li.getAttribute('value'),10):NaN;
       const value=Number.isFinite(ownValue)?ownValue:initial+(reversed?-i:i);
       const body=boldAmountInWords([...li.childNodes].map(x=>clean(x,depth+1)).join(''));
       const indent=depth?`margin-left:${depth*20}px;`:'';
-      return `<div style="text-align:justify;${indent}">${listMarker(n,value)} ${body}</div>\n`;
+      return `<div align="justify" style="text-align:justify;${indent}">${listMarker(n,value)} ${body}</div>\n${sp}`;
     }).join('');
   }
   /* An orphaned li should never leak a list tag into the website HTML. */
@@ -253,8 +264,8 @@ function clean(n,depth=0){
   /* Table alignment: headers centered; numeric values right; all particulars left. */
   const styleParts=[];
   let governmentHeader=false;
-  if(t==='th')styleParts.push('text-align:center');
-  else if(t==='td')styleParts.push(`text-align:${isNumericTableCell(n)?'right':'left'}`);
+  if(t==='th'){styleParts.push('text-align:center');a+=' align="center"'}
+  else if(t==='td'){const al=isNumericTableCell(n)?'right':'left';styleParts.push(`text-align:${al}`);a+=` align="${al}"`}
   else if(t==='div'||t==='p'||t==='h3'){
     const align=(n.style.textAlign||'').toLowerCase();
     governmentHeader=(t==='h3'||t==='p') && /government\s+of\s+india/i.test(n.textContent||'') && /department\s+of\s+telecommunications/i.test(n.textContent||'');
@@ -262,12 +273,16 @@ function clean(n,depth=0){
     if(governmentHeader){
       styleParts.push('text-align:center');
       a+=' align="center"';
-    }else if(/^(left|right|center|justify|start|end)$/.test(align))styleParts.push(`text-align:${align}`);
+    }else{
+      /* Portals often strip CSS, so also write the legacy align attribute. Default: justified body text. */
+      const al=/^(left|right|center|justify)$/.test(align)?align:(align==='start'?'left':align==='end'?'right':(t==='h3'?'center':'justify'));
+      styleParts.push(`text-align:${al}`);a+=` align="${al}"`;
+    }
     const marginLeft=safeCssLength(n.style.marginLeft);
     if(marginLeft)styleParts.push(`margin-left:${marginLeft}`);
     /* Give each numbered paragraph breathing room; keep roman sub-points tighter. */
-    if(t==='div')styleParts.push(`margin-bottom:${marginLeft?'5px':'10px'}`);
-    else if(t==='p'||t==='h3')styleParts.push('margin-bottom:10px');
+    /* Spacing is exported as real blank lines (see spacer) so it survives CSS stripping. */
+    styleParts.push('margin-bottom:0');
   }
   if(styleParts.length)a+=` style="${styleParts.join(';')}"`;
 
@@ -282,7 +297,7 @@ function clean(n,depth=0){
   else if(t==='td' && /^\s*Date\s*:/i.test(n.textContent||''))body=`<strong>${body}</strong>`;
   /* Blank block separation helps editors that translate pasted HTML into Markdown;
      CSS margins above provide the same spacing in normal HTML renderers. */
-  return `<${tag}${a}>${body}</${tag}>${/^(p|div|table|tr|h3)$/.test(t)?'\n\n':''}`;
+  return `<${tag}${a}>${body}</${tag}>${/^(p|div|table|tr|h3)$/.test(t)?'\n\n':''}${t==='p'&&n.nextElementSibling?spacer('m'):''}`;
 }
 // Portable .dn field-data backup. The file is plain-text JSON with a .dn extension.
 function dnSnapshot(){
@@ -292,7 +307,7 @@ function dnSnapshot(){
     const item=S[name];
     techs[name]={fields:{...(item.f||{})},mode:item.mode,assessments:(item.as||[]).map(a=>({name:a.n,rates:[...(a.r||[])]}))};
   }
-  return {format:'SUC-DN',version:1,createdAt:new Date().toISOString(),current:cur,active:[...active],technologyList:[...list],fields:Object.fromEntries([...$('#f').elements].filter(e=>e.name).map(e=>[e.name,e.value])),technologies:techs};
+  return {format:'SUC-DN',version:1,createdAt:new Date().toISOString(),current:cur,spacing:{...PS,mode:$('#psmode').value},active:[...active],technologyList:[...list],fields:Object.fromEntries([...$('#f').elements].filter(e=>e.name).map(e=>[e.name,e.value])),technologies:techs};
 }
 $('#dnExport').onclick=async()=>{
   try{
@@ -317,6 +332,7 @@ $('#dnFile').onchange=async e=>{
     if(!data||data.format!=='SUC-DN'||data.version!==1||!data.fields||!data.technologies||typeof data.technologies!=='object')throw new Error('This is not a supported SUC .dn file');
     const allowed=new Set(G.flatMap(g=>g[1].map(x=>x[0])));
     for(const [key,value] of Object.entries(data.fields))if(allowed.has(key)&&el(key))el(key).value=String(value??'');
+    if(data.spacing){PS.m=Math.max(0,Math.min(6,+data.spacing.m||0));PS.s=Math.max(0,Math.min(6,+data.spacing.s||0));if(['b','p'].includes(data.spacing.mode))$('#psmode').value=data.spacing.mode;spaceUI()}
     list=Array.isArray(data.technologyList)&&data.technologyList.length?data.technologyList.map(String):Object.keys(data.technologies);
     for(const [name,raw] of Object.entries(data.technologies)){
       if(!raw||typeof raw!=='object')continue;
